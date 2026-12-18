@@ -172,6 +172,12 @@ a:hover .outbound { transform: translate(2px,-2px); }
 .project h3 a::after { content:""; position:absolute; inset:0; }
 .project p { margin: 6px 0 22px; color: var(--muted); line-height: 1.8; font-size: 15px; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
+.download {
+  position: relative; display: inline-flex; align-items: center; gap: 4px; margin-left: auto;
+  font-size: 13px; font-weight: 600; color: #ccb4ff; padding-inline: 2px;
+}
+.download .icon { width: 16px; height: 16px; }
+.download:hover { color: #fff; }
 .tags span { color: #c6bfd9; border-radius: 6px; padding: 4px 10px; background: #ffffff0c; font-size: 12px; font-weight: 500; }
 #about { padding-block: 100px; display: flex; align-items: center; justify-content: space-between; gap: 10%; }
 .story { max-width: 620px; flex: 1; }
@@ -207,6 +213,11 @@ footer .text-link { font-size: 14px; }
   .card-body { padding: 16px 18px 20px; }
   .landscape::after { background: linear-gradient(0deg,var(--page),transparent 15%),linear-gradient(90deg,#08091cbd 0%,#08091c80 37%, transparent 66%); }
 }
+@media (min-width: 1121px) and (max-width: 1310px) {
+  .tags { gap: 5px; }
+  .tags span { padding-inline: 7px; }
+}
+
 @media (min-width: 761px) and (max-width: 1120px) {
   .cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .cover { aspect-ratio: 2.15; }
