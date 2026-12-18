@@ -1,0 +1,26 @@
+# Lipp 的个人主页
+
+[浏览个人站](https://lippchan-cloud.github.io/) · [GitHub](https://github.com/lippchan-cloud)
+
+一座像素风格的深夜湖畔小站。页面用原生 HTML、CSS 和 JavaScript 编写，插画和字体均在本地加载。打开右上角的音乐开关，可以听到浏览器实时合成的旋律，在「关于我」旁切歌或调整音量。
+
+## 精选项目
+
+- [BiliAudio](https://github.com/lippchan-cloud/BiliAudio) 在 macOS 和 Windows 上将已获授权的 B 站视频保存为 MP3 或 M4A，支持分集选择和增量下载。
+- [copyTools](https://github.com/ITpen4895/copyTools) 管理 macOS 剪贴板历史。
+- [workOut](https://github.com/lippchan-cloud/workOut) 记录每日训练与饮食。
+- [zenSpendAi](https://github.com/ITpen4895/zenSpendAi) 探索 AI 记账交互。
+
+## 本地浏览
+
+直接打开 `index.html` 即可，也可以在仓库根目录启动本地服务。
+
+```sh
+python3 -m http.server 4371 --bind 127.0.0.1
+```
+
+打开 [本地预览](http://127.0.0.1:4371/)。个人介绍和项目卡片在 `index.html` 中维护，布局和动画位于 `style.css` 与 `site.js`，电台曲谱及播放器位于 `radio.js`。网站通过 GitHub Pages 从 `main` 分支根目录发布。
+
+## 素材
+
+主题插画使用 imagegen 生成。字体使用 Jersey 10、Space Grotesk 和 IBM Plex Mono，授权文件保存在 [assets/fonts](assets/fonts/)。
