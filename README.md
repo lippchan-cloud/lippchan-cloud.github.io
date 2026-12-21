@@ -4,6 +4,10 @@
 
 一座像素风格的深夜湖畔小站。页面用原生 HTML、CSS 和 JavaScript 编写，插画和字体均在本地加载。打开右上角的音乐开关，可以听到浏览器实时合成的旋律，在「关于我」旁切歌或调整音量。
 
+## [Builder 的产品课](https://lippchan-cloud.github.io/product/)
+
+五章互动课程围绕摄影师交付样片的模拟案例，涵盖用户访谈、机会估算、方案取舍、原型测试和发布复盘。练习和笔记保存在当前浏览器，可导出 Markdown。打开主页的「Builder 产品课」或直接浏览 `product/index.html`。
+
 ## 精选项目
 
 - [BiliAudio](https://github.com/lippchan-cloud/BiliAudio) 在 macOS 和 Windows 上将已获授权的 B 站视频保存为 MP3 或 M4A，支持分集选择和增量下载。

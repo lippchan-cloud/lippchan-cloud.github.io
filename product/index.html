@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Builder 的产品课 · Lipp.dev</title>
+  <meta name="description" content="给独立开发者的五章交互式产品课。从摄影师的一句需求出发，练习用户访谈、机会估算、方案取舍、原型测试与发布决策。">
+  <meta name="theme-color" content="#090a18">
+  <link rel="canonical" href="https://lippchan-cloud.github.io/product/">
+  <meta property="og:title" content="Builder 的产品课 · Lipp.dev">
+  <meta property="og:description" content="用一份摄影师的交付请求，走完从用户访谈到发布决策的五章练习。">
+  <meta property="og:image" content="https://lippchan-cloud.github.io/product/studio.webp">
+  <meta property="og:url" content="https://lippchan-cloud.github.io/product/">
+  <link rel="icon" href="../assets/cat.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./course.css">
+  <script src="./course.js" defer></script>
+</head>
+<body>
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="page" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 3v18m4-13h4m-4 4h3"/></symbol>
+    <symbol id="time" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="pen" viewBox="0 0 24 24"><path d="m14 6 4 4m-15 11 5-1L21 7l-4-4L4 16z"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    <symbol id="labs" viewBox="0 0 24 24"><path d="M8 3h8m-6 0v7L4 20q0 1 2 1h12q2 0 2-1l-6-10V3M8 14h8"/></symbol>
+    <symbol id="case" viewBox="0 0 24 24"><path d="M3 6h5l2-3h4l2 3h5v14H3z"/><circle cx="12" cy="13" r="4"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+    <symbol id="glass" viewBox="0 0 20 20">
+      <path fill="#8063da" d="M5 1h6v1h2v2h1v2h1v4h-1v2h1v1h2v2h2v3h-1v1h-3v-2h-2v-2h-1v-2h-1v1H5v-1H3v-2H2V9H1V6h1V4h1V2h2z"/>
+      <path fill="#d9c5ff" d="M5 1h6v1h2v2h1v6h-1v2h-2v1H5v-1H3v-2H2V4h1V2h2zM13 12h2v2h-2z"/>
+      <path fill="#665ab6" d="M5 3h6v1h1v6h-1v1H5v-1H4V4h1z"/><path fill="#9582ff" d="M6 4h5v1h1v4h-2v1H5V6h1z"/>
+      <path fill="#fff" d="M6 4h3v1H7v2H5V5h1zM3 2h2v1H3z"/>
+      <path fill="#f5af67" d="M14 14h2v1h1v1h1v2h-2v-1h-1v-1h-1z"/>
+    </symbol>
+    <symbol id="coin" viewBox="0 0 20 20">
+      <path fill="#b76335" d="M6 2h8v1h2v2h2v2h1v7h-2v2h-2v2H6v-1H4v-2H2V6h2V4h2z"/>
+      <path fill="#ffbb54" d="M6 2h7v1h2v2h2v2h1v5h-1v2h-2v2h-2v1H6v-1H4v-2H2v-2H1V7h1V5h2V3h2z"/>
+      <path fill="#e18439" d="M6 4h7v2h2v7h-2v2H6v-2H4V6h2z"/>
+      <path fill="#ffd368" d="M7 5h6v2h1v6h-2v1H7v-2H5V7h2z"/>
+      <path fill="#fff0a7" d="M6 2h7v1H6v1H4v2H3V4h1V3h2zm2 5h2v5H8zm7 5h2v2h-2z"/>
+      <path fill="#d27937" d="M10 7h1v6H8v-1h2z"/>
+    </symbol>
+    <symbol id="bulb" viewBox="0 0 20 20">
+      <path fill="#498da6" d="M7 2h6v1h2v2h1v6h-1v1h-1v2h-1v3h-1v2H8v-2H7v-3H6v-2H5v-1H4V5h1V3h2z"/>
+      <path fill="#65dfd4" d="M7 2h6v1h2v2h1v5h-2v2h-1v2H7v-2H6v-2H4V5h1V3h2z"/>
+      <path fill="#c1fff0" d="M7 3h4v1H8v1H7v3H5V5h1V4h1zM1 7h2v2H1zm16-4h2v2h-2zM7 15h6v1H7z"/>
+      <path fill="#328ca0" d="M7 8h2v2h2V8h2v2h-2v4H9v-4H7z"/>
+    </symbol>
+    <symbol id="screen" viewBox="0 0 20 20">
+      <path fill="#aa629c" d="M2 3h16v1h1v11h-7v2h3v2H5v-2h3v-2H1V4h1z"/>
+      <path fill="#f4aad6" d="M2 2h16v1h1v10h-1v1H2v-1H1V3h1zM6 16h8v2H6z"/>
+      <path fill="#573867" d="M3 4h14v8H3z"/><path fill="#ffd4ea" d="M2 2h15v1H2zm0 1h1v6H2z"/>
+      <path fill="#fb8da9" d="M7 6h2v1h2V6h2v3h-1v1h-1v1H9v-1H8V9H7z"/>
+    </symbol>
+    <symbol id="rocket" viewBox="0 0 20 20">
+      <path fill="#758edc" d="M5 8h3V6h2V4h2V3h2V2h5v6h-2v2h-2v2h-1v4h-2v2h-2v-4H8v-2H6v-2H2V9h3z"/>
+      <path fill="#b5e7ff" d="M15 2h4v4h-1v2h-2v2h-2v1h-2v2h-2v-2H8V9h1V7h2V5h2V3h2z"/>
+      <path fill="#3868b1" d="M12 6h3v3h-3z"/><path fill="#fff" d="M12 6h1v1h-1zm3-4h3v1h-3z"/>
+      <path fill="#f48a90" d="M16 2h3v3h-2V4h-1zM5 7h3v1H7v2H2V9h2V8h1zm7 6h2v3h-2v2h-2v-4h2z"/>
+      <path fill="#f69b52" d="M4 12h3v1h1v3H6v1H4v2H1v-2h1v-2h2z"/><path fill="#ffe59c" d="M5 13h2v2H5v1H4v-2h1z"/>
+    </symbol>
+  </svg>
+  <header class="wrap row top">
+    <a class="brand" href="../index.html" aria-label="返回 Lipp 主页"><img src="../assets/cat.svg" width="34" height="31" alt="">Lipp<span>.dev</span></a>
+    <div class="row tools">
+      <div class="progress" aria-label="课程进度"><span id="meter">0 / 5 章</span><span class="track" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
+      <button data-notes class="outline"><svg class="icon"><use href="#page"/></svg>我的笔记</button>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+      <div class="scene"><img src="./studio.webp" alt="" fetchpriority="high" width="2172" height="724"></div>
+      <div class="wrap copy">
+        <div class="eyebrow"><svg class="icon"><use href="#book"/></svg> PRODUCT THINKING</div>
+        <h1 id="title"><span>Builder</span> 的产品课</h1>
+        <p>摄影师想要「批量导出」，你会立刻开始写代码吗？<br>用五章实战，练习从发现需求到决定发布。</p>
+        <div class="row"><a class="primary" href="#discover" id="start"><span>开始第一章</span><svg class="icon"><use href="#arrow"/></svg></a><span class="duration"><svg class="icon"><use href="#time"/></svg>5 章 · 约 100 分钟</span></div>
+      </div>
+    </section>
+    <div id="study" class="wrap">
+      <nav aria-label="课程章节">
+        <a href="#discover" aria-current="step"><svg class="pixel"><use href="#glass"/></svg><span><small>CHAPTER 01</small>发现需求</span></a>
+        <a href="#size"><svg class="pixel"><use href="#coin"/></svg><span><small>CHAPTER 02</small>评估机会</span></a>
+        <a href="#choose"><svg class="pixel"><use href="#bulb"/></svg><span><small>CHAPTER 03</small>取舍方案</span></a>
+        <a href="#prototype"><svg class="pixel"><use href="#screen"/></svg><span><small>CHAPTER 04</small>验证原型</span></a>
+        <a href="#release"><svg class="pixel"><use href="#rocket"/></svg><span><small>CHAPTER 05</small>发布复盘</span></a>
+      </nav>
+      <noscript>可以直接阅读五章正文。开启 JavaScript 后即可操作案例、答题和保存笔记。</noscript>
+      <div id="lessons">
+        <article id="discover">
+          <div class="theory">
+            <h2 tabindex="-1">从一句功能请求，找到真实需求</h2>
+            <p class="intro">“能不能加个批量导出？我每次交片都得折腾快一小时。”</p>
+            <p>这是自由摄影师小林给你的第一条反馈。你已经会拆需求、写验收条件了。现在先做一个产品判断，<strong>他想缩短的那一小时，究竟花在哪里？</strong></p>
+            <h3>把功能翻译成用户想完成的事</h3>
+            <p>待完成任务理论（JTBD）关注人在具体处境中想取得的进展。把「摄影师需要导出按钮」拆成触发情境、阻碍、想要的结果。即使换一种工具，这个结果依然成立。</p>
+            <p>例如，客户临时改了选片清单，小林要在今晚把最终版本交出去。他担心漏片、发错人，也想早点收工。三种动机指向的产品选择可能完全不同。</p>
+            <h3>还原一次真实行为</h3>
+            <p>先请他展示上次用过的清单，再沿着操作追问，在哪一步停下、怎样补救、付出了什么代价。把亲眼看到的动作和你对原因的解释分开记。一次访谈能揭示阻碍，不能代表整个市场。</p>
+            <p>小林操作工具，客户接收照片，工作室负责人可能掌握预算。分别问清谁使用、谁受益、谁愿意为变化付费。</p>
+            <details class="transfer">
+              <summary>换个项目练访谈提纲</summary>
+              <h3>有人想给笔记应用加标签</h3>
+              <p>先请他回忆上一次找不到笔记的场景。逐步问他当时要做什么、先搜了哪个词、最后用什么方法找到、找不到有什么后果。</p>
+              <p>试着区分「搜不到」和「找到了，但不知道哪版是最终稿」。前者可以试关键词提示，后者更可能需要版本标识。访谈结束时，记下一个原话、一项行为、一条尚未证实的解释。</p>
+            </details>
+            <a class="source" href="https://www.christenseninstitute.org/theory/jobs-to-be-done/" target="_blank" rel="noopener">延伸阅读 · Christensen Institute 的任务理论 ↗</a>
+          </div>
+          <aside>
+            <div class="lab-title"><svg class="icon"><use href="#case"/></svg>模拟访谈<span>01 / 05</span></div>
+            <h3>你会怎么问小林？</h3>
+            <p>试试不同的提问，观察你能拿到什么证据。</p>
+            <div class="choices" id="interview">
+              <button>如果做了批量导出，你会用吗？</button>
+              <button>能带我走一遍上次交片的过程吗？</button>
+              <button>你愿意每月为这个功能付多少钱？</button>
+            </div>
+            <div class="answer" id="talk" aria-live="polite" hidden></div>
+          </aside>
+        </article>
+
+        <article id="size">
+          <div class="theory">
+            <h2 tabindex="-1">有多痛，值得花多少时间去做？</h2>
+            <p class="intro">300 张样片，机器导出用了 8 分钟，小林核对编号花了 45 分钟。</p>
+            <p>先看看这两段时间分别占用了什么。机器运转时他可能在吃饭，核对编号时双手和注意力都被占用。<strong>墙上时钟走过的时间，和用户真正能收回的时间，可能相差很大。</strong></p>
+            <h3>先圈出第一批人</h3>
+            <p>把「所有摄影师」收窄为「每月有多次交付、需要跨工具核对编号、能直接联系到的摄影师」。频率低或已有成熟流程的人，切换收益很可能不够高。</p>
+            <p>先估算每月可节省的人工时间。用人数乘每人每月订单数，再乘每单可省分钟。给一个保守值和一个乐观值，看看哪项假设稍微变化，就让开发计划不再划算。</p>
+            <h3>用户会拿什么和你比较？</h3>
+            <p>同类软件只是一个选项。用户还可能沿用表格、把工作交给助理，或维持现状。试用要付出学习、迁移和出错的成本。若你的工具能直接读取现有清单，保留人工确认，就有了一条值得验证的竞争优势。</p>
+            <details class="transfer">
+              <summary>换个项目练机会边界</summary>
+              <h3>给十人团队做周报助手</h3>
+              <p>10 人每周各写一次周报，每次 30 分钟。按四周算，总投入为 20 小时。如果大部分时间都在决定下周做什么，自动排版每份只能省 3 分钟，那么它最多每月省 2 小时。</p>
+              <p>若每月维护工具要 3 小时，仅按时间算就不划算。只有找到额外收益，例如减少遗漏，或触达更多团队，才值得重算。估计机会时只计算方案能影响的那一部分。</p>
+            </details>
+            <a class="source" href="https://www.aprildunford.com/post/positioning-and-competition" target="_blank" rel="noopener">延伸阅读 · April Dunford 谈竞争与替代方案 ↗</a>
+          </div>
+          <aside>
+            <div class="lab-title"><svg class="icon"><use href="#labs"/></svg>机会计算器<span>02 / 05</span></div>
+            <h3>每月能省下多少人工？</h3>
+            <p>模拟一个你能触达的小圈子。拖动滑块，观察估算如何改变。</p>
+            <label>可触达人数 <output for="people"></output><input id="people" type="range" min="1" max="100" value="20"></label>
+            <label>每人每月交付 <output for="orders"></output><input id="orders" type="range" min="1" max="20" value="6"></label>
+            <label>每单节省人工 <output for="minutes"></output><input id="minutes" type="range" min="0" max="45" value="30"></label>
+            <div class="answer"><div id="hours" aria-live="polite"></div><p id="math"></p></div>
+            <p>这里假设每个人都会采用。若仅四分之一采用，预计每月能省 <b id="quarter"></b> 小时。要知道收入，还得验证谁会付费。</p>
+          </aside>
+        </article>
+
+        <article id="choose">
+          <div class="theory">
+            <h2 tabindex="-1">只有一天开发时间，先押哪一步？</h2>
+            <p class="intro">客户发来截图，文件夹里有重名照片，摄影师只能逐张比对。</p>
+            <p>先写下想改善的结果，再列用户遭遇的阻碍，为同一处阻碍想出不同办法。这就是机会与解决方案树的基本思路。<strong>每个方案都在押一个原因，先想清楚哪里可能押错。</strong></p>
+            <h3>分开看人员、流程与产品</h3>
+            <p>假如只有新人慢，值得看熟练者怎么做。假如每次都要从截图抄编号，约定统一的清单格式可能就足够了。假如有清单也找不到对应原图，工具才有机会在匹配环节创造价值。</p>
+            <h3>用产品原则约束范围</h3>
+            <p>「高效又安全」没有说冲突时怎么办。把原则写具体些，只要有一张照片归属不清，就暂停发送，让用户确认。于是第一版可以生成候选清单，同时暂缓自动发送。</p>
+            <p>把价值、可用性、可行性分别写成可能失败的假设。用户会交出旧清单吗？他能自己处理重名吗？导出的编号能唯一定位原图吗？先试一旦失败就会让整个方案失效、目前又最缺证据的那条。</p>
+            <details class="transfer">
+              <summary>换个项目练实验设计</summary>
+              <h3>先验证有没有人愿意换掉表格</h3>
+              <p>一位独立开发者想做报销识别工具。先用虚构票据手动生成两版报表，邀请 5 位目标用户按自己的日常格式核对。在动手前写下判断标准。</p>
+              <p>例如，若一周内至少 3 人愿用脱敏旧单复试，且没有一处金额错误，就继续验证识别能力。若只收到好评、没人愿意复试，先调查切换成本。这里的门槛仅用于示范，不能推算市场占有率。</p>
+            </details>
+            <a class="source" href="https://www.producttalk.org/opportunity-solution-trees/" target="_blank" rel="noopener">延伸阅读 · Product Talk 的机会与解决方案树 ↗</a>
+          </div>
+          <aside>
+            <div class="lab-title"><svg class="icon"><use href="#labs"/></svg>方案推演<span>03 / 05</span></div>
+            <h3>选一个最小实验</h3>
+            <p>目标是减少核对用时，同时避免误发。每种选择都会带来不同的证据。</p>
+            <div class="choices" id="options">
+              <button>给新人一份核对示范</button>
+              <button>先约定统一的选片清单</button>
+              <button>做一个自动匹配的小样</button>
+            </div>
+            <div id="trade" class="answer" aria-live="polite" hidden></div>
+          </aside>
+        </article>
+
+        <article id="prototype">
+          <div class="theory">
+            <h2 tabindex="-1">用户以为发生了什么？</h2>
+            <p class="intro">系统显示「处理成功」，摄影师却以为照片已经发给了客户。</p>
+            <p>程序完成了一次匹配。摄影师心里只有三个问题，哪些照片选对了，哪些还要我处理，客户有没有收到？<strong>把用户用来判断下一步的对象、动作与结果展示出来。</strong></p>
+            <h3>做一个能暴露误解的原型</h3>
+            <p>实现模型里有任务队列和匹配状态。用户的概念模型里有选片清单、待确认照片和已交付的相册。把「处理成功」改成「草稿已生成，尚未发送」，这个区别比多做三个设置页更值得先试。</p>
+            <p>给试用者一个目标，先安静观察，再问「你觉得客户现在能看到什么？」如果解释过按钮才做对，把它记为提示后完成。换一位没见过原型的摄影师复测。</p>
+            <h3>分别验证三类风险</h3>
+            <p>价值看他是否愿意带下一单来试。可用性看他能否独立识别重名、修正并确认结果。可行性用脱敏的历史清单重放缺图、重复编号和版本变更，核实失败后能否恢复。模拟操作仅用于练习。</p>
+            <details class="transfer">
+              <summary>换个项目练可用性测试</summary>
+              <h3>同步完成，文件就安全了吗？</h3>
+              <p>给试用者一份模拟文档，任务是「你要换一台电脑继续写，做到你觉得可以关机时停下」。记录他是否查看上传状态、停在哪一步，以及他预测另一台设备能看到什么。</p>
+              <p>若用户看到「已保存」就离开，但文件仍在本地，先试「仅保存在此设备」和明确的同步进度。网络中断后再试一次。记录独立完成、提示后完成、失败三类结果，别把你的帮助记成产品能力。</p>
+            </details>
+            <a class="source" href="https://www.strategyzer.com/library/validate-your-ideas-with-the-test-card" target="_blank" rel="noopener">延伸阅读 · Strategyzer 的测试卡 ↗</a>
+          </div>
+          <aside>
+            <div class="lab-title"><svg class="icon"><use href="#case"/></svg>可操作原型<span>04 / 05</span></div>
+            <h3>请准备一份交付草稿</h3>
+            <p>客户选择了 017 和 042。042 要落日那张。请按你的理解操作，完成后判断客户能看到什么。</p>
+            <div class="prototype">
+              <div class="row"><b>选片清单</b><span id="match"></span></div>
+              <div class="photos">
+                <figure><div class="photo lake"></div><figcaption>017 · 已匹配</figcaption></figure>
+                <button data-photo="night" aria-pressed="false"><span class="photo night"></span>042 · 月夜</button>
+                <button data-photo="sunset" aria-pressed="false"><span class="photo sunset"></span>042 · 落日</button>
+              </div>
+              <div class="row"><button id="preview" class="primary">生成草稿</button><button id="again" class="plain">重新试用</button></div>
+              <div id="previewResult" aria-live="polite"></div>
+            </div>
+            <p>仅模拟文件匹配。这里不会读取照片或向任何人发送内容。</p>
+          </aside>
+        </article>
+
+        <article id="release">
+          <div class="theory">
+            <h2 tabindex="-1">省下了半小时，可以发布了吗？</h2>
+            <p class="intro">试点前，你承诺每单核对至少省 20 分钟，并且不能出现误发。</p>
+            <p>把决定写在看数据之前。过程指标告诉你人们点了什么，结果指标告诉你工作有没有改善，保护性指标规定可以承受的代价。<strong>一个指标超出预期，不能自动抵消另一个指标越过底线。</strong></p>
+            <h3>决定这一次发布的范围</h3>
+            <p>试点各取 20 笔订单，使用同样的人工计时口径。先算变化，再核对底线。不同客户、订单难度或熟练度都会影响前后对比，不要凭两周数据就断定因果。发布日固定时，允许不符合条件的功能等下一班。</p>
+            <h3>把一次成功变成持续价值</h3>
+            <p>从认识的摄影师社群里找第一批有重复订单的人。激活可以定义为独立完成第一份准确草稿。留存要看下一次有交付需求时，他是否主动回来。没有下一单的人，暂时没有再次使用的机会。</p>
+            <p>商业上再算一笔账。用每单收入减去处理、人工支持等可变成本，估计贡献，再检查它要几单才能覆盖获客成本。用户省了时间、愿意付钱、你能持续交付，三件事需要各自取证。</p>
+            <details class="transfer">
+              <summary>换个项目练商业判断</summary>
+              <h3>第一批客户从哪里来，多久回本？</h3>
+              <p>先从已在用表格核对选片的工作室切入。用一次经同意的旧单演示获得试用，记录从看到演示、交出清单、首次准确交付到第二次主动使用的人数，找到流失最多的一步。</p>
+              <p>假设每单收费 12 元，处理和服务合计 4 元，每单贡献 8 元。获取一位付费客户花 40 元，需要 5 单才能覆盖获客成本，固定开支另算。如果平均只用两单，先查为什么没有复用，再决定是否投入推广。</p>
+            </details>
+            <a class="source" href="https://amplitude.com/books/mastering-retention/your-critical-event-and-product-usage-interval" target="_blank" rel="noopener">延伸阅读 · Amplitude 的关键行为与使用周期 ↗</a>
+          </div>
+          <aside>
+            <div class="lab-title"><svg class="icon"><use href="#labs"/></svg>试点复盘<span>05 / 05</span></div>
+            <h3>两轮试点，分别怎么决策？</h3>
+            <p>每组 20 单。切换模拟方案，查看时间和误发数。</p>
+            <div class="switch" id="pilot">
+              <button aria-pressed="true">自动发送</button><button aria-pressed="false">人工确认</button>
+            </div>
+            <div class="bars" aria-live="polite">
+              <div>原流程 <b>45 分钟</b></div><div class="bar"><i></i></div>
+              <div>试点平均用时 <b id="avg"></b></div><div class="bar"><i id="trial"></i></div>
+              <div>每单节省 <b id="saved"></b></div>
+              <div>误发订单 <b id="mistake"></b></div>
+            </div>
+            <button class="outline" id="review" aria-expanded="false">查看对照分析</button>
+            <div class="answer" id="verdict" hidden></div>
+          </aside>
+        </article>
+      </div>
+      <section id="practice" hidden>
+        <div class="quiz">
+          <div class="eyebrow">本章自测</div>
+          <h3 id="question"></h3>
+          <div class="choices" id="answers"></div>
+          <div class="answer" id="explain" aria-live="polite" hidden></div>
+        </div>
+        <div class="note">
+          <label for="draft" class="eyebrow"><svg class="icon"><use href="#pen"/></svg>带回你的项目</label>
+          <p id="task"></p>
+          <textarea id="draft" rows="5" placeholder="写下你的决定和依据…" maxlength="6000"></textarea>
+          <div class="row"><small id="store">笔记只保存在本机浏览器</small><button class="plain" data-notes>查看全部笔记</button></div>
+          <details><summary>看一个示范</summary><p id="example"></p></details>
+        </div>
+      </section>
+      <div class="row chapter-actions" hidden>
+        <button class="plain" id="back"><svg class="icon prev"><use href="#arrow"/></svg>上一章</button>
+        <button class="primary" id="finish"><span>完成并进入下一章</span><svg class="icon"><use href="#arrow"/></svg></button>
+      </div>
+      <div id="status" role="status"></div>
+    </div>
+  </main>
+  <footer class="wrap row"><a href="../index.html">← 返回 Lipp.dev</a><span>案例与数据均为模拟 · 练习源自《启示录》读书笔记</span><a href="#title" id="top">回到顶部 ↑</a></footer>
+  <dialog aria-labelledby="notes-title">
+    <div class="row"><h2 id="notes-title">我的产品决策笔记</h2><button id="dismiss" class="plain" aria-label="关闭"><svg class="icon"><use href="#close"/></svg></button></div>
+    <p id="summary"></p>
+    <div id="notebook"></div>
+    <div class="row"><button class="plain" id="clear">清空学习记录</button><button class="primary" id="download"><svg class="icon"><use href="#down"/></svg>导出 Markdown</button></div>
+  </dialog>
+</body>
+</html>

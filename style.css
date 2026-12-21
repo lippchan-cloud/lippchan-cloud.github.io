@@ -292,6 +292,8 @@ footer .text-link { font-size: 14px; }
 }
 @media (max-width: 385px) {
   .brand span { display: none; }
+  .cta-row { gap: 9px; }
+  .cta-row .button { min-width: 0; padding-inline: 12px; gap: 7px; font-size: 14px; white-space: nowrap; }
   h2 small { display: none; }
   .landscape img { object-position: 83% center; }
 }
