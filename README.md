@@ -8,6 +8,10 @@
 
 五章互动课程围绕摄影师交付样片的模拟案例，涵盖用户访谈、机会估算、方案取舍、原型测试和发布复盘。练习和笔记保存在当前浏览器，可导出 Markdown。打开主页的「Builder 产品课」或直接浏览 `product/index.html`。
 
+## [学习笔记](https://lippchan-cloud.github.io/notes/)
+
+通过虚构案例练习产品和工程判断。每篇保留决策、反例和下次要验证的问题，复练时对照前一次的选择。页面为静态 HTML，按时间倒序维护在 `notes/index.html`。
+
 ## 精选项目
 
 - [BiliAudio](https://github.com/lippchan-cloud/BiliAudio) 在 macOS 和 Windows 上将已获授权的 B 站视频保存为 MP3 或 M4A，支持分集选择和增量下载。

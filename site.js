@@ -1,6 +1,6 @@
 (() => {
   const header = document.querySelector('#topbar')
-  const links = Array.from(document.querySelectorAll('nav a'))
+  const links = Array.from(document.querySelectorAll('nav a[href^="#"]'))
   const sections = links.map(link => document.querySelector(link.hash))
   let current = 0
 

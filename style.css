@@ -291,6 +291,7 @@ footer .text-link { font-size: 14px; }
   .scroll { display: none; }
 }
 @media (max-width: 385px) {
+  nav { gap: 11px; }
   .brand span { display: none; }
   .cta-row { gap: 9px; }
   .cta-row .button { min-width: 0; padding-inline: 12px; gap: 7px; font-size: 14px; white-space: nowrap; }
