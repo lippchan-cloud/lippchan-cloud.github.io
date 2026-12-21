@@ -3,56 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080914">
   <title>学习笔记 · Lipp</title>
-  <meta name="description" content="用一个个小案例练习产品和工程判断，记录每次改变想法的理由。">
+  <meta name="description" content="用小案例练习产品和工程判断，记录每次改变想法的理由。">
   <link rel="canonical" href="https://lippchan-cloud.github.io/notes/">
-  <link rel="icon" type="image/svg+xml" href="../assets/cat.svg">
-  <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="notes.css">
 </head>
 <body>
-  <header class="notebook">
-    <a href="../" class="brand"><img src="../assets/cat.svg" alt="" width="36" height="32"><span>Lipp<span class="brand-suffix">.dev</span></span></a>
-    <a href="../product/">Builder 产品课 ↗</a>
-  </header>
-  <main class="notebook">
-    <div class="cover-note">
-      <span lang="en">FIELD NOTES</span>
-      <h1>学习笔记</h1>
-      <p>先做一个选择，再找一个能推翻它的例子。</p>
-    </div>
-    <div class="entries">
-      <!-- 从这里开始，按日期倒序添加独立的练习笔记。 -->
-      <article id="n-20261221">
-        <aside><time datetime="2026-12-21">2026.12.21</time><a href="#n-20261221">#00　起点</a></aside>
-        <div class="entry">
-          <h2>一句「就这几张」，能让相册自动交付吗？</h2>
-          <p>做个小实验。假设一家摄影工作室给选片页加了 AI 助手。客户刚刚勾选了 8 张照片，又在聊天里提过想换掉其中两张。现在他说「就这几张，发给我吧」。</p>
-          <fieldset>
-            <legend>如果只能先做一版，你会怎么选？</legend>
-            <label><input type="radio" name="album" value="send">按当前勾选直接发送</label>
-            <p>试试反例。客户说的可能是聊天里的新组合。发送后，即使撤回链接，也无法回收已下载的文件。</p>
-            <label><input type="radio" name="album" value="review">生成待确认清单，核对后发送</label>
-            <p>再加一个条件。客户确认后，另一个设备改了选片。发送时还得检查清单版本，保证交付的就是确认过的那一份。</p>
-            <label><input type="radio" name="album" value="human">每一单都交给摄影师核对</label>
-            <p>适合高风险的少量订单。放到日常交付里，先算一下高峰时要等多久，再决定哪些分歧值得人工介入。</p>
-          </fieldset>
-          <details>
-            <summary>展开设计推演</summary>
-            <p>第一版可以只做带缩略图的确认单。先观察用户能否看出两张被换过的照片。只有当从长对话里整理候选照片确实费时，才值得让模型先起草清单。</p>
-            <p>把确认人、清单版本和收件人一起核对。权限失效或清单变化时停止发送。若发送超时，先按本次交付编号查结果，避免同一单发两次。</p>
-            <p>用同一批模拟订单对比手工整理和 AI 起草。看从选完到确认的中位用时，同时检查错发、漏发和重复发送。只要出现越权交付，就先停用自动发送。</p>
-          </details>
-          <div class="review">
-            <h3>第一次练习的起点</h3>
-            <p>这篇先定下比较方法。复练时，记录哪条新证据改变了选择、哪种失败还没处理，以及用什么测试才能看出差别。</p>
-            <p><strong>下次加一道限制</strong>　如果只能改前端，怎么验证确认单有没有用？哪些承诺还不能给用户？</p>
-          </div>
-        </div>
-      </article>
-    </div>
+  <header><a href="../">返回首页</a><h1>学习笔记</h1></header>
+  <main>
+    <!-- 新笔记放在这里，按日期倒序排列。 -->
+    <article id="n-20261221">
+      <a href="#n-20261221"><time datetime="2026-12-21">2026 年 12 月 21 日</time></a>
+      <h2>客户说「就这几张」，相册可以自动交付吗？</h2>
+      <p>假设客户在相册里勾了 8 张照片，随后在聊天里要求换掉两张。摄影师还没来得及更新勾选，客户就说「就这几张，发给我吧」。这时，即使模型百分之百听懂了这句话，也有两份不同的清单。</p>
+      <h3>先判断问题出在哪里</h3>
+      <p>整理对话和确认交付是两件事。前者要节省摄影师找照片的时间，后者要保证客户拿到想要的照片。只要客户能直接看到替换前后的缩略图，第二个问题就有了一个很便宜的解决办法。</p>
+      <p>第一版先做确认单，显示「保留 6 张、移除 2 张、新增 2 张」和实际缩略图。如果摄影师整理聊天记录仍然很费时，再让模型起草这张单子。遇到「换成左边那张」却缺少对应截图，助手应该标出歧义，让人补选。</p>
+      <h3>一个能推翻方案的反例</h3>
+      <p>客户在手机上确认了第 3 版，摄影师却在电脑上改成了第 4 版。只存一个「已确认」标记，系统就可能把客户没看过的第 4 版发出去。</p>
+      <p>确认时要记住清单版本、收件人和照片范围。发送时重新校验权限和版本，内容变了就请客户重新确认。发送超时后，先按交付编号查结果，避免重复发送。</p>
+      <h3>怎么判断 AI 值不值得加</h3>
+      <p>让两组人处理难度相近的模拟订单。一组手工整理，一组用 AI 起草，两组使用同样的确认单。记录从收到修改要求到确认的时间、需要纠正的照片数，以及最终错发的次数。把模型响应时间单独列出来，避免忽略客户反复核对花掉的时间。</p>
+      <p>如果起草快了，确认反而更慢，就先改清单里的差异展示。只要有一次越权发送，就停止自动发送，先查权限和版本校验。</p>
+      <h3>下一次练习</h3>
+      <p>这次先明确一个判断标准，交付内容必须和客户确认过的版本一致。下次把条件改成「一周内只能改前端」，再看哪些问题可以用原型验证，哪些承诺必须等服务端支持。</p>
+    </article>
   </main>
-  <footer class="notebook"><a href="../">← 返回首页</a><a href="#">回到顶部 ↑</a></footer>
 </body>
 </html>

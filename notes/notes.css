@@ -1,37 +1,9 @@
-.notebook { width: min(90%, 940px); margin-inline: auto; }
-header.notebook, footer.notebook { display: flex; align-items: center; justify-content: space-between; padding-block: 24px; color: #cecaec; font-size: 14px; }
-.notebook a:hover { color: var(--lilac); }
-.notebook .brand > span { display: inline; }
-.cover-note { background: linear-gradient(90deg,#110f27 0%,#13132bd9 31%,#18133718 95%),url('../assets/night.webp') 76% 56% / cover; padding: clamp(24px,5vw,52px); border-radius: 16px; border: 1px solid var(--border); }
-.cover-note span, aside { font: 500 13px/1.7 Plex,monospace; color: #d0b8ff; letter-spacing: .07em; }
-.cover-note h1 { font: 700 clamp(32px,5vw,48px)/1.35 Space,"PingFang SC",sans-serif; margin: 8px 0; }
-.cover-note p { color: #eeebff; text-shadow: 0 1px 5px #080914; }
-.entries article { display: grid; grid-template-columns: 17% 1fr; gap: 4%; padding-block: clamp(32px,5vw,56px); border-bottom: 1px solid var(--border); }
-aside a { display: block; margin-top: 6px; color: var(--muted); }
-.entry { max-width: 42em; min-width: 0; }
-.entry h2 { display: block; font-size: clamp(22px,3vw,28px); line-height: 1.5; }
-.entry p { margin-top: 14px; color: #cbc9df; line-height: 1.9; }
-fieldset { margin: 32px 0 20px; padding: 12px 18px 16px; border-radius: 12px; border: 1px solid #bfa1ff50; min-width: 0; }
-legend, summary, .review h3 { color: #d1baff; font-weight: 600; font-size: 17px; }
-legend { padding-inline: 7px; }
-label { display: flex; align-items: baseline; padding: 9px 4px; gap: 10px; cursor: pointer; }
-label:hover, summary:hover { color: white; }
-input { margin: 0; accent-color: var(--lilac); }
-@supports selector(label:has(input:checked)) {
-  label:not(:has(input:checked)) + p { display: none; }
-}
-fieldset p { font-size: 15px; padding: 12px 16px; background: #1d1932; border-radius: 8px; }
-.entry fieldset p { margin: 0 0 10px; }
-summary { cursor: pointer; padding: 6px 0; }
-.review { margin-top: 28px; border-left: 3px solid var(--lilac); padding-left: 20px; }
-.review p { margin-top: 8px; }
-.review strong { color: #f3eaff; }
-@media (max-width: 670px) {
-  .entries article { display: block; }
-  aside { display: flex; gap: 18px; margin-bottom: 12px; }
-  aside a { margin: 0; }
-  .cover-note p { font-size: 14px; max-width: 13em; }
-  .cover-note { background-position: 62% 50%; }
-  fieldset { padding-inline: 12px; }
-  .notebook .brand { font-size: 27px; }
-}
+:root { color-scheme: light dark; }
+body { margin: 0 auto; max-width: 42rem; padding: 2rem 6% 5rem; font: 17px/1.85 system-ui, sans-serif; }
+a { color: inherit; text-underline-offset: 4px; font-size: .9rem; }
+article { border-top: 1px solid #8886; padding-block: 1.6rem; }
+h1, h2, h3 { line-height: 1.45; text-wrap: pretty; }
+h1 { font-size: 1.8rem; }
+h2 { font-size: 1.38rem; margin: .5rem 0 1rem; }
+h3 { font-size: 1.1rem; margin: 1.6rem 0 .4rem; }
+p { margin: .4rem 0 .9rem; }
