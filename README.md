@@ -16,11 +16,20 @@
 
 | 游戏 | 玩法 | 开始游戏 |
 | --- | --- | --- |
+| [一竿山水](https://lippchan-cloud.github.io/fishing/) | 台钓与路亚，18 处钓场，256 种鱼 | [在线试玩](https://lippchan-cloud.github.io/fishing/) · [备用入口](https://150.158.83.85/fishing/) |
 | [赤线追击](https://lippchan-cloud.github.io/redline/) | 3D 漂移竞速，支持改键和手机触控 | [在线试玩](https://lippchan-cloud.github.io/redline/) · [备用入口](https://150.158.83.85/redline/) |
 | [灰烬之钟](https://github.com/lippchan-cloud/ashbell) | 中世纪单机动作 RPG | [下载 macOS 或 Windows 版](https://github.com/lippchan-cloud/ashbell/releases/latest) |
 | [裂空对决](https://github.com/lippchan-cloud/breakrush) | 单人或双人街机格斗 | [在线试玩](https://lippchan-cloud.github.io/breakrush/) · [下载](https://github.com/lippchan-cloud/breakrush/releases/latest) |
 | [星陨战线](https://github.com/lippchan-cloud/starfall) | 纵版弹幕射击，首章 20 关免登录 | [在线试玩](https://150.158.83.85/starfall/) · [本地运行包](https://github.com/lippchan-cloud/starfall/releases/latest) |
 | [三国 · 烽火行](https://github.com/lippchan-cloud/sanguo-wind) | 60 关像素动作 RPG | [在线试玩](https://150.158.83.85/sanguo-wind/) · [下载](https://github.com/lippchan-cloud/sanguo-wind/releases/latest) |
+
+### 一竿山水
+
+按住水面瞄准，松开抛竿，也可以用空格键。台钓等浮漂明显下沉时提竿。路亚按住收饵，看到咬钩提示后松开再按下。中鱼后交替按住和松开，将张力维持在绿区。图鉴会列出偏好的天气、时段和鱼饵。按设置中的「沉浸垂钓」可以隐藏操作面板。
+
+进度保存在当前浏览器。个人站和备用入口分别存档，在设置中导出和导入 JSON 可以接续进度。鱼种、体重与习性按游戏平衡设计，鱼类插画按体型复用。
+
+游戏位于 `fishing/`，原生 ES 模块无需构建。用下方 HTTP 服务预览，访问 [本机钓场](http://127.0.0.1:4371/fishing/)。使用 Node 22.7 或更高版本运行 `node --test docs/fishing.test.mjs`，覆盖图鉴可达性、遛鱼与失败条件、升级和存档校验。插画由 imagegen 生成，湖畔声景由 Sound 生成，操作音效由 Web Audio 实时合成。
 
 ## [实用工具](https://lippchan-cloud.github.io/#tools)
 

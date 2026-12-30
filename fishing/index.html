@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#082e3b" />
+    <title>一竿山水 · 垂钓之旅</title>
+    <meta
+      name="description"
+      content="在 18 处山海水域台钓、路亚。看漂提竿，控线遛鱼，收集 256 种鱼，留下自己的垂钓纪录。"
+    />
+    <link rel="icon" href="art/i8.webp" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg
+      style="position: absolute; width: 0; height: 0"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+    >
+      <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24">
+        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z" />
+        <circle cx="12" cy="10" r="2.6" />
+      </symbol>
+      <symbol id="help" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9.3" />
+        <path d="M8.8 9a3.2 3 0 1 1 5 2.6c-1 .65-1.8 1-1.8 2.4M12 17h.01" />
+      </symbol>
+      <symbol id="volume" viewBox="0 0 24 24">
+        <path d="M3 9h4l5-4v14l-5-4H3zM16 9q3 3 0 6m3-9q6 6 0 12" />
+      </symbol>
+      <symbol id="mute" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 10l5 5m0-5-5 5" /></symbol>
+      <symbol id="settings" viewBox="0 0 24 24">
+        <path
+          d="M10 2h4l.6 2.5 2 .9 2.3-1.3 2.6 3-1.3 2.3.6 2 2.2 1-.7 3.3-2.5.3-1.6 2 .4 2-3.7 2-1.6-2h-2.6l-1.6 2-3.7-2 .4-2-1.6-2-2.5-.3-.7-3.3 2.2-1 .6-2L2.5 7l2.6-3 2.3 1.4 2-.9Z"
+        />
+        <circle cx="12" cy="12" r="3.5" />
+      </symbol>
+      <symbol id="float" viewBox="0 0 24 24">
+        <path d="m5 20 4-5m6-7 4-5M2 21h20M14 6 8 12a3.1 3.1 0 0 0 4 4l6-6zM10 10l4 4" />
+      </symbol>
+      <symbol id="lure" viewBox="0 0 24 24">
+        <path
+          d="M2 10C4 3 15 4 22 10 14 10 6 16 2 10ZM8 13v4c0 4 6 3 6 0v-2l-2 2M20 10v4q0 4-4 2M6 9h.1"
+        />
+      </symbol>
+      <symbol id="cast" viewBox="0 0 36 36">
+        <path d="M3 32 17 14Q23 6 31 7l-4 16q0 6-4 5-4-1-2-5l2 2M6 30l6-8" stroke-width="2.6" />
+        <circle cx="14" cy="24" r="3" />
+        <path d="M2 17Q9 4 21 3M10 16q3-6 8-8" stroke-width="1.5" />
+      </symbol>
+      <symbol id="cross" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" /></symbol>
+      <symbol id="wind" viewBox="0 0 24 24">
+        <path d="M3 8h10a2.6 2.6 0 1 0-2.6-2.7M2 12h17a2 2 0 1 0-2-2M5 16h10a2 2 0 1 1-2 2" />
+      </symbol>
+      <symbol id="sun" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="5" fill="currentColor" />
+        <path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4" />
+      </symbol>
+      <symbol id="cloud" viewBox="0 0 24 24">
+        <path d="M6 18a4 4 0 0 1 0-8 6 6 0 0 1 12-1 4.5 4.5 0 0 1 0 9Z" fill="currentColor" />
+      </symbol>
+      <symbol id="moon" viewBox="0 0 24 24">
+        <path d="M11 2a10 10 0 1 0 11 11A9 9 0 0 1 11 2Z" fill="currentColor" />
+      </symbol>
+      <symbol id="mouse" viewBox="0 0 24 24">
+        <rect x="5" y="2" width="14" height="20" rx="7" />
+        <path d="M12 7v3" />
+      </symbol>
+    </svg>
+    <main id="lake">
+      <img id="scene" src="art/0.webp" alt="" fetchpriority="high" />
+      <div id="tint"></div>
+      <canvas id="world" aria-label="水面，按住蓄力并选择抛投方向"></canvas>
+      <div id="hud">
+        <button id="showHud" class="round glass" aria-label="显示界面" hidden>
+          <svg><use href="#down" /></svg>
+        </button>
+        <button id="profile" data-open="profile" class="glass">
+          <img src="art/i0.webp" alt="" /><span class="player"
+            ><span id="who"></span><i><b id="xp"></b></i
+          ></span>
+        </button>
+        <button id="wallet" class="glass" data-open="bag" aria-label="钓币与渔具店">
+          <img src="art/i5.webp" alt="" /><b id="money"></b><span>+</span>
+        </button>
+        <div id="conditions" class="glass">
+          <button data-open="map">
+            <svg><use href="#pin" /></svg><strong id="place"></strong
+            ><svg class="small"><use href="#down" /></svg>
+          </button>
+          <button data-open="weather">
+            <span id="sky"></span><span id="time"></span><span id="temp"></span
+            ><span id="windSpeed"></span>
+          </button>
+        </div>
+        <nav id="tools">
+          <button id="sound" class="round glass" aria-label="音效">
+            <svg><use href="#volume" /></svg>
+          </button>
+          <button data-open="guide" class="round glass" aria-label="玩法帮助">
+            <svg><use href="#help" /></svg>
+          </button>
+          <button data-open="settings" class="round glass" aria-label="设置">
+            <svg><use href="#settings" /></svg>
+          </button>
+        </nav>
+        <nav id="rail">
+          <button data-open="map"><img src="art/i4.webp" alt="" />钓场</button>
+          <button data-open="bag"><img src="art/i1.webp" alt="" />背包</button>
+          <button data-open="book"><img src="art/i2.webp" alt="" />图鉴</button>
+          <button data-open="tasks" id="task"><img src="art/i3.webp" alt="" />任务</button>
+        </nav>
+        <section id="kit">
+          <div class="glass switch">
+            <button data-mode="0">
+              <svg><use href="#float" /></svg>台钓</button
+            ><button data-mode="1">
+              <svg><use href="#lure" /></svg>路亚
+            </button>
+          </div>
+          <div class="glass rig">
+            <button data-open="rod">
+              <img src="art/i6.webp" alt="" /><span><small id="rodSpec"></small><b id="rodName"></b></span
+              ><svg><use href="#down" /></svg>
+            </button>
+            <button data-open="bait">
+              <img id="baitIcon" src="art/i7.webp" alt="" /><span
+                ><small id="baitSpec"></small><b id="baitName"></b></span
+              ><svg><use href="#down" /></svg>
+            </button>
+          </div>
+        </section>
+        <section id="controls">
+          <button id="cancel" class="glass" hidden>收回</button>
+          <button id="action" aria-label="抛竿">
+            <span
+              ><svg><use href="#cast" /></svg><strong>抛竿</strong></span
+            >
+          </button>
+        </section>
+        <div id="feedback">
+          <div id="meter" class="glass" hidden>
+            <div class="line"><b id="title"></b><span id="distance"></span></div>
+            <div id="track"><i id="zone"></i><b id="pointer"></b></div>
+          </div>
+          <div id="hint" aria-live="polite"></div>
+        </div>
+        <button data-open="book" class="glass" id="tracking" hidden></button>
+      </div>
+      <div id="toast" role="status"></div>
+    </main>
+    <dialog id="panel">
+      <header>
+        <h2></h2>
+        <button class="close round" aria-label="关闭">
+          <svg><use href="#cross" /></svg>
+        </button>
+      </header>
+      <div id="body"></div>
+    </dialog>
+    <input type="file" id="restore" accept=".json" hidden />
+    <script type="module" src="game.js"></script>
+  </body>
+</html>
