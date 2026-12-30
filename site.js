@@ -5,18 +5,21 @@
   let current = 0
 
   function reflectScroll() {
-    header.classList.toggle('scrolled', window.scrollY > 24)
+    const bar = header.offsetHeight
+    const edge = Math.max(bar + 1, window.innerHeight * 0.32)
     const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 3
-    // On tall tablets both anchors can share the same end-of-page scroll position.
-    const projectsTop = sections[1].getBoundingClientRect().top
-    const bothVisible = projectsTop >= header.offsetHeight - 3
+    const target = document.getElementById(location.hash.slice(1))
+    header.classList.toggle('scrolled', window.scrollY > 24)
+
     let index = 0
-    if (atEnd && (window.scrollY > 0 || location.hash)) {
-      index = bothVisible && location.hash === '#projects' ? 1 : 2
-    } else if (sections[2].getBoundingClientRect().top <= window.innerHeight * 0.35) {
-      index = 2
-    } else if (projectsTop <= window.innerHeight * 0.35) {
-      index = 1
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top <= edge) index = i
+    })
+    // A short last section may share its scroll position with a preceding anchor.
+    if (atEnd && window.scrollY > 0) {
+      const selected = sections.findIndex(section => section.contains(target))
+      index = selected >= 0 && target.getBoundingClientRect().top >= bar - 2
+        ? selected : sections.length - 1
     }
     if (index === current) return
     links[current].removeAttribute('aria-current')
@@ -24,6 +27,34 @@
     current = index
   }
 
+  const menus = document.querySelectorAll('.downloads')
+  // The menu opens above its button. Keep all choices below the fixed navigation.
+  for (const menu of menus) {
+    menu.addEventListener('toggle', () => {
+      if (!menu.open) return
+      const top = menu.querySelector('.files').getBoundingClientRect().top
+      const offset = top - header.offsetHeight - 8
+      if (offset < 0) window.scrollBy({top: offset, behavior: 'instant'})
+    })
+    menu.addEventListener('click', event => {
+      if (event.target.closest('a')) menu.open = false
+    })
+  }
+  function closeOtherMenus(event) {
+    for (const menu of menus) {
+      if (menu.open && !menu.contains(event.target)) menu.open = false
+    }
+  }
+  document.addEventListener('click', closeOtherMenus)
+  document.addEventListener('focusin', closeOtherMenus)
+  document.addEventListener('keydown', event => {
+    if (event.key !== 'Escape') return
+    const menu = document.querySelector('.downloads[open]')
+    if (menu) {
+      menu.open = false
+      menu.querySelector('summary').focus()
+    }
+  })
   window.addEventListener('scroll', reflectScroll, {passive: true})
   window.addEventListener('hashchange', reflectScroll)
   window.addEventListener('resize', reflectScroll)

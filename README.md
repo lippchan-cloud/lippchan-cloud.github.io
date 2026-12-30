@@ -12,18 +12,21 @@
 
 通过虚构案例练习产品和工程判断。每篇保留决策、反例和下次要验证的问题，复练时对照前一次的选择。页面为静态 HTML，按时间倒序维护在 `notes/index.html`。
 
-## 精选项目
+## [游戏](https://lippchan-cloud.github.io/#games)
 
-- [灰烬之钟 · Ashbell](https://github.com/lippchan-cloud/ashbell) 是用 Rust 制作的中世纪横版动作 RPG。沿着二十座钟楼寻找失踪的弟弟，挑战 200 章冒险与 20 位领主。[下载 macOS 通用版](https://github.com/lippchan-cloud/ashbell/releases/download/v1.0.0/Ashbell-1.0.0-macOS-Universal.pkg) · [下载 Windows x64 版](https://github.com/lippchan-cloud/ashbell/releases/download/v1.0.0/Ashbell-1.0.0-Windows-x64-Setup.exe) · [安装说明](https://github.com/lippchan-cloud/ashbell/releases/tag/v1.0.0)
-- [裂空对决 · Break Rush](https://github.com/lippchan-cloud/breakrush) 是一款支持同屏双人对战的街机格斗游戏。可[在线试玩](https://lippchan-cloud.github.io/breakrush/)或[下载 macOS、Windows 和离线版](https://github.com/lippchan-cloud/breakrush/releases/latest)。
-- [OrbitDesk](https://github.com/lippchan-cloud/orbitdesk) 是用 Rust 开发的 Mac 训练日志和高驰 NOMAD 表盘工作室。支持拖动图层、限色预览、回看本地记录和蓝牙连接测试。[下载 Apple 芯片版](https://github.com/lippchan-cloud/orbitdesk/releases/download/v0.2.0/OrbitDesk-macOS-arm64.zip) · [安装说明](https://github.com/lippchan-cloud/orbitdesk/releases/tag/v0.2.0)
-- [星陨战线 · STARFALL](https://github.com/lippchan-cloud/starfall) 是一款六章 128 关的纵版弹幕射击游戏。可[免登录试玩第一章](https://150.158.83.85/starfall/)或[下载本地运行包](https://github.com/lippchan-cloud/starfall/releases/latest)。
-- [三国 · 烽火行](https://github.com/lippchan-cloud/sanguo-wind) 是一款 60 关的像素横版动作 RPG。可[在线试玩](https://150.158.83.85/sanguo-wind/)或[下载 macOS 和 Windows 安装包](https://github.com/lippchan-cloud/sanguo-wind/releases/latest)。
+| 游戏 | 玩法 | 开始游戏 |
+| --- | --- | --- |
+| [灰烬之钟](https://github.com/lippchan-cloud/ashbell) | 中世纪单机动作 RPG | [下载 macOS 或 Windows 版](https://github.com/lippchan-cloud/ashbell/releases/latest) |
+| [裂空对决](https://github.com/lippchan-cloud/breakrush) | 单人或双人街机格斗 | [在线试玩](https://lippchan-cloud.github.io/breakrush/) · [下载](https://github.com/lippchan-cloud/breakrush/releases/latest) |
+| [星陨战线](https://github.com/lippchan-cloud/starfall) | 纵版弹幕射击，首章 20 关免登录 | [在线试玩](https://150.158.83.85/starfall/) · [本地运行包](https://github.com/lippchan-cloud/starfall/releases/latest) |
+| [三国 · 烽火行](https://github.com/lippchan-cloud/sanguo-wind) | 60 关像素动作 RPG | [在线试玩](https://150.158.83.85/sanguo-wind/) · [下载](https://github.com/lippchan-cloud/sanguo-wind/releases/latest) |
 
-- [BiliAudio](https://github.com/lippchan-cloud/BiliAudio) 在 macOS 和 Windows 上将已获授权的 B 站视频保存为 MP3 或 M4A，支持分集选择和增量下载。
-- [copyTools](https://github.com/ITpen4895/copyTools) 管理 macOS 剪贴板历史。
-- [workOut](https://github.com/lippchan-cloud/workOut) 记录每日训练与饮食。
-- [zenSpendAi](https://github.com/ITpen4895/zenSpendAi) 探索 AI 记账交互。
+## [实用工具](https://lippchan-cloud.github.io/#tools)
+
+- [OrbitDesk](https://github.com/lippchan-cloud/orbitdesk) 可编辑高驰 NOMAD 表盘、预览限色效果和回看本地训练记录。[下载 Apple 芯片 Mac 版](https://github.com/lippchan-cloud/orbitdesk/releases/latest)
+- [BiliAudio](https://github.com/lippchan-cloud/BiliAudio) 将已获授权的 B 站视频保存为 MP3 或 M4A，支持分集选择和增量下载。[下载 macOS 或 Windows 版](https://github.com/lippchan-cloud/BiliAudio/releases/latest)
+
+只在主页展示访客可以直接使用的项目。更新时，用新浏览器会话验证试玩流程，确认下载链接对应当前发行版的系统与芯片，并检查手机上的导航、下载菜单和安装说明。没有可用入口的项目先从主页移除，保留源仓库。
 
 ## 本地浏览
 
