@@ -14,6 +14,7 @@
 
 ## 精选项目
 
+- [灰烬之钟 · Ashbell](https://github.com/lippchan-cloud/ashbell) 是用 Rust 制作的中世纪横版动作 RPG。沿着二十座钟楼寻找失踪的弟弟，挑战 200 章冒险与 20 位领主。[下载 macOS 通用版](https://github.com/lippchan-cloud/ashbell/releases/download/v1.0.0/Ashbell-1.0.0-macOS-Universal.pkg) · [下载 Windows x64 版](https://github.com/lippchan-cloud/ashbell/releases/download/v1.0.0/Ashbell-1.0.0-Windows-x64-Setup.exe) · [安装说明](https://github.com/lippchan-cloud/ashbell/releases/tag/v1.0.0)
 - [裂空对决 · Break Rush](https://github.com/lippchan-cloud/breakrush) 是一款支持同屏双人对战的街机格斗游戏。可[在线试玩](https://lippchan-cloud.github.io/breakrush/)或[下载 macOS、Windows 和离线版](https://github.com/lippchan-cloud/breakrush/releases/latest)。
 - [OrbitDesk](https://github.com/lippchan-cloud/orbitdesk) 是用 Rust 开发的 Mac 训练日志和高驰 NOMAD 表盘工作室。支持拖动图层、限色预览、回看本地记录和蓝牙连接测试。[下载 Apple 芯片版](https://github.com/lippchan-cloud/orbitdesk/releases/download/v0.2.0/OrbitDesk-macOS-arm64.zip) · [安装说明](https://github.com/lippchan-cloud/orbitdesk/releases/tag/v0.2.0)
 - [星陨战线 · STARFALL](https://github.com/lippchan-cloud/starfall) 是一款六章 128 关的纵版弹幕射击游戏。可[免登录试玩第一章](https://150.158.83.85/starfall/)或[下载本地运行包](https://github.com/lippchan-cloud/starfall/releases/latest)。

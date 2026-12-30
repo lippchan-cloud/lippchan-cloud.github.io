@@ -310,6 +310,23 @@ footer .text-link { font-size: 14px; }
   border-radius: 18px; background: linear-gradient(112deg,#2a1c37 0%,#17142b 53%,#111321 94%);
   box-shadow: 0 0 0 1px #bba5ff3d;
 }
+#ashbell {
+  background: linear-gradient(116deg, #101d28 18%, #211b26 67%, #312026);
+  box-shadow: 0 0 0 1px #ffbd793d;
+}
+#ashbell .game-edition, #ashbell h3 svg, #ashbell .text-link { color: #ffcf97; }
+#ashbell .game-cta { gap: 10px; }
+#ashbell .primary {
+  padding-inline: 14px; color: #301808; border-color: #ffe1ac;
+  background: linear-gradient(110deg, #ffdb9b, #f8b675); box-shadow: 0 4px 20px #ee863c16;
+}
+#ashbell .primary:hover { box-shadow: 0 4px 24px #ed8f4536; }
+#ashbell .text-link:hover { color: white; }
+.ashbell-links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.ashbell-links .text-link { font-size: 14px; }
+@media (max-width: 420px), (min-width: 761px) and (max-width: 940px) {
+  #ashbell .primary { padding-inline: 8px; font-size: 13px; gap: 4px; flex: 1 0 auto; }
+}
 #orbitdesk {
   background: linear-gradient(115deg,#101623 20%,#12212f 70%,#143239);
   box-shadow: 0 0 0 1px #76e5e33b;
