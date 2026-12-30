@@ -310,6 +310,24 @@ footer .text-link { font-size: 14px; }
   border-radius: 18px; background: linear-gradient(112deg,#2a1c37 0%,#17142b 53%,#111321 94%);
   box-shadow: 0 0 0 1px #bba5ff3d;
 }
+#orbitdesk {
+  background: linear-gradient(115deg,#101623 20%,#12212f 70%,#143239);
+  box-shadow: 0 0 0 1px #76e5e33b;
+}
+#orbitdesk .game-edition, #orbitdesk h3 svg { color: #83dfeb; }
+#orbitdesk .game-edition b { color: #c1f562; }
+#orbitdesk .primary {
+  background: #c1f562; color: #142314; border-color: #ceff7d; box-shadow: 0 4px 22px #aee75618;
+}
+#orbitdesk .primary:hover { box-shadow: 0 5px 28px #aee75638; }
+#orbitdesk .text-link { color: #d0edf6; }
+.orbit-requirements { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: #b5c8d3; }
+.orbit-requirements a { color: #89e8ea; text-decoration: underline; text-underline-offset: 4px; }
+.orbit-requirements a:hover { color: white; }
+@media (min-width: 761px) {
+  #orbitdesk .game-picture { grid-column: 2; grid-row: 1; }
+  #orbitdesk .game-copy { grid-column: 1; grid-row: 1; padding-left: clamp(0px,1.2vw,20px); }
+}
 .game-picture { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 25px #08041670; }
 .game-picture img { width: 100%; height: auto; transition: transform .32s ease; }
 .game-picture:hover img { transform: scale(1.025); }

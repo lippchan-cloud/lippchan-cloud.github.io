@@ -15,6 +15,7 @@
 ## 精选项目
 
 - [裂空对决 · Break Rush](https://github.com/lippchan-cloud/breakrush) 是一款支持同屏双人对战的街机格斗游戏。可[在线试玩](https://lippchan-cloud.github.io/breakrush/)或[下载 macOS、Windows 和离线版](https://github.com/lippchan-cloud/breakrush/releases/latest)。
+- [OrbitDesk](https://github.com/lippchan-cloud/orbitdesk) 是用 Rust 开发的 Mac 训练日志和高驰 NOMAD 表盘工作室。支持拖动图层、限色预览、回看本地记录和蓝牙连接测试。[下载 Apple 芯片版](https://github.com/lippchan-cloud/orbitdesk/releases/download/v0.2.0/OrbitDesk-macOS-arm64.zip) · [安装说明](https://github.com/lippchan-cloud/orbitdesk/releases/tag/v0.2.0)
 - [三国 · 烽火行](https://github.com/lippchan-cloud/sanguo-wind) 是一款 60 关的像素横版动作 RPG。可[在线试玩](https://150.158.83.85/sanguo-wind/)或[下载 macOS 和 Windows 安装包](https://github.com/lippchan-cloud/sanguo-wind/releases/latest)。
 
 - [BiliAudio](https://github.com/lippchan-cloud/BiliAudio) 在 macOS 和 Windows 上将已获授权的 B 站视频保存为 MP3 或 M4A，支持分集选择和增量下载。
