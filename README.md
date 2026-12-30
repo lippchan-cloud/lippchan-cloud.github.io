@@ -16,6 +16,7 @@
 
 | 游戏 | 玩法 | 开始游戏 |
 | --- | --- | --- |
+| [赤线追击](https://lippchan-cloud.github.io/redline/) | 3D 漂移竞速，支持改键和手机触控 | [在线试玩](https://lippchan-cloud.github.io/redline/) · [备用入口](https://150.158.83.85/redline/) |
 | [灰烬之钟](https://github.com/lippchan-cloud/ashbell) | 中世纪单机动作 RPG | [下载 macOS 或 Windows 版](https://github.com/lippchan-cloud/ashbell/releases/latest) |
 | [裂空对决](https://github.com/lippchan-cloud/breakrush) | 单人或双人街机格斗 | [在线试玩](https://lippchan-cloud.github.io/breakrush/) · [下载](https://github.com/lippchan-cloud/breakrush/releases/latest) |
 | [星陨战线](https://github.com/lippchan-cloud/starfall) | 纵版弹幕射击，首章 20 关免登录 | [在线试玩](https://150.158.83.85/starfall/) · [本地运行包](https://github.com/lippchan-cloud/starfall/releases/latest) |
