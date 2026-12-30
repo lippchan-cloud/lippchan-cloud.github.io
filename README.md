@@ -14,6 +14,8 @@
 
 ## 精选项目
 
+- [三国 · 烽火行](https://github.com/lippchan-cloud/sanguo-wind) 是一款 60 关的像素横版动作 RPG。可[在线试玩](https://150.158.83.85/sanguo-wind/)或[下载 macOS 和 Windows 安装包](https://github.com/lippchan-cloud/sanguo-wind/releases/latest)。
+
 - [BiliAudio](https://github.com/lippchan-cloud/BiliAudio) 在 macOS 和 Windows 上将已获授权的 B 站视频保存为 MP3 或 M4A，支持分集选择和增量下载。
 - [copyTools](https://github.com/ITpen4895/copyTools) 管理 macOS 剪贴板历史。
 - [workOut](https://github.com/lippchan-cloud/workOut) 记录每日训练与饮食。

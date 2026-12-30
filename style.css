@@ -302,3 +302,42 @@ footer .text-link { font-size: 14px; }
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .spark { opacity: .45; }
 }
+
+/* 烽火行 */
+#sanguo-wind {
+  display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: clamp(24px,3vw,46px);
+  padding: 20px clamp(22px,2.5vw,40px) 20px 20px; margin-top: 28px; scroll-margin-top: 18px;
+  border-radius: 18px; background: linear-gradient(112deg,#2a1c37 0%,#17142b 53%,#111321 94%);
+  box-shadow: 0 0 0 1px #bba5ff3d;
+}
+.fhx-picture { display: block; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 25px #08041670; }
+.fhx-picture img { width: 100%; height: auto; transition: transform .32s ease; }
+.fhx-picture:hover img { transform: scale(1.025); }
+.fhx-copy { padding: 8px 0; }
+.fhx-edition { font: 500 13px/1.35 Plex, "PingFang SC", sans-serif; letter-spacing: .085em; color: #d2b8ff; }
+.fhx-edition b { color: #fbbe79; margin-inline: 5px; }
+#fhx-title { font-size: clamp(26px,2.4vw,34px); line-height: 1.3; margin: 10px 0; }
+#fhx-title svg { width: 21px; height: 21px; color: var(--lilac); }
+.fhx-copy p { color: #c0bdd5; font-size: 15px; line-height: 1.8; text-wrap: pretty; }
+.fhx-cta, .fhx-installers { display: flex; flex-wrap: wrap; align-items: center; }
+.fhx-cta { gap: 22px; margin: 20px 0 18px; }
+.fhx-cta .button { font-size: 15px; height: 42px; min-width: 0; padding: 0 19px; gap: 8px; }
+.fhx-cta .text-link { font-size: 14px; color: #d6c8ea; }
+.fhx-installers { gap: 8px 18px; font: 600 13px/1.6 Space, "PingFang SC", sans-serif; color: #ceb5ff; }
+.fhx-installers a { display: inline-flex; align-items: center; gap: 4px; }
+.fhx-installers a::before { content: "↓"; font-size: 16px; }
+.fhx-installers a:hover, #fhx-title a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+@media (min-width: 761px) and (max-width: 1160px) {
+  #sanguo-wind { grid-template-columns: minmax(0,1fr) minmax(330px,1.1fr); gap: 22px; padding: 18px; }
+  .fhx-installers { font-size: 12px; gap: 6px 12px; }
+  .fhx-cta { margin: 15px 0 10px; }
+  .fhx-copy p { font-size: 14px; }
+}
+@media (max-width: 760px) {
+  #sanguo-wind { display: block; padding: 0; overflow: hidden; margin-top: 22px; }
+  .fhx-picture { border-radius: 0; }
+  .fhx-copy { padding: 19px 20px 21px; }
+  .fhx-installers { gap: 7px 14px; }
+  .fhx-installers a { min-height: 30px; }
+  .fhx-cta { margin: 16px 0 13px; }
+}
