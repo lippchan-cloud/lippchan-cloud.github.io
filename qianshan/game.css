@@ -129,3 +129,13 @@ em{position:absolute;inset:0;text-align:center;font:700 13px/18px Georgia}
 #username{overflow:hidden;text-overflow:ellipsis;max-width:29vw;white-space:nowrap}
 #actives .slot label{background:#111e1be6;border-radius:3px;padding:2px 4px;font-size:11px}
 @media(max-width:620px){#actives .slot label{font-size:10px}}
+
+.practice .xp{visibility:hidden}
+#actives .slot:has(span[hidden]){border-color:#ffe491;box-shadow:inset 0 0 0 3px #27261c,inset 0 0 0 4px #d5aa58,0 0 14px #ffc15263}
+#actives .slot:active{transform:scale(.9);background:#5d3824}
+#actives .slot span{font-size:17px}
+@media(max-width:620px) and (orientation:portrait){
+ .practice #intro{bottom:26%}
+ #actives .slot{width:57px}
+}
+@media(max-height:460px){#panel:has(#practice) .list{max-height:38vh}}

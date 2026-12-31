@@ -1,5 +1,7 @@
-import {Game,active,HZ,VERSION,cards,describe,labels,masters} from './rules.mjs'
-import {Scene,loadArt} from './scene.mjs'
+import {Practice} from './practice.mjs'
+import {combatSound} from './sound.mjs'
+import {Game,active,HZ,VERSION,cards,describe,labels,masters} from './rules.mjs?v=2'
+import {Scene,loadArt} from './scene.mjs?v=2'
 import {request,hasSession} from './api.mjs'
 import {icon} from './icons.mjs'
 
@@ -35,20 +37,6 @@ function syncSound(){
  if(!sound||mode==='home'||document.hidden)music.pause()
  else{music.volume=mode==='play'?.32:.1;music.play().catch(()=>{})}
 }
-function sfx(type){
- if(!sound||!audioCtx)return
- const now=audioCtx.currentTime
- const [start,stop,duration,volume]=({
-  hit:[310,60,.08,.023],slash:[740,70,.13,.022],hurt:[169,42,.19,.086],
-  pick:[940,1560,.09,.022],learn:[440,1200,.31,.07],boss:[99,44,.67,.14],cast:[150,790,.26,.09]
- })[type]||[]
- if(!start)return
- const osc=audioCtx.createOscillator(),gain=audioCtx.createGain()
- osc.type=type==='slash'||type==='hurt'?'triangle':'sine'
- osc.frequency.setValueAtTime(start,now);osc.frequency.exponentialRampToValueAtTime(stop,now+duration)
- gain.gain.setValueAtTime(volume,now);gain.gain.exponentialRampToValueAtTime(.0001,now+duration)
- osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(now+duration)
-}
 function toggleSound(){
  sound=!sound;localStorage.setItem('qs.mute',sound?'0':'1');syncSound()
  toast(sound?'声音已开启':'声音已关闭')
@@ -82,7 +70,7 @@ function tabs(names,index,fn){
 }
 function help(){
  dialog('help','初入江湖','<div class="panelCopy">'+
- '<p><b>走位与出招</b>　用 WASD、方向键或拖动屏幕移动。流云剑自动攻击最近的敌人，尽量让敌人聚在同一侧。红圈和红线是高手的出招预警。按 Esc 或 P 暂停。</p>'+
+ '<p><b>走位与出招</b>　用 WASD、方向键或拖动屏幕移动。流云剑自动攻击最近的敌人，尽量让敌人聚在同一侧。流云剑会横斩、反撩、重劈，第三击可打断普通敌人。敌人抬手时，离开红色预警区域即可避开攻击。按 Esc 或 P 暂停。</p>'+
  '<p><b>拾取与修炼</b>　靠近拾取经验丹。绿、蓝、紫、金丹分别提供 2、5、12、30 点经验。鸡腿回复 34 点气血，乾坤袋收取全场掉落物。升级时点选一张卡，也可按数字键。</p>'+
  '<p><b>夺取神功</b>　首位高手在第 32 秒现身。击败后拾取宝箱，首次领悟神功。移形步 Q、踏云纵 空格、乾坤阵 E、饮血刀 R，也能点按右下角施放。满级武学可通过秘籍进阶。</p>'+
  '<p><b>计分与结算</b>　山匪 10、影刺 18、弓手 25、力士 40，高手每阶 800 分。升级 +80，新技能 +120，新神功 +300，秘籍 +500。战败或主动收剑结算，每局重新修炼。单局最长 60 分钟。</p>'+
@@ -101,7 +89,8 @@ function codex(index=0){
    lines+='<div class="line">'+icon(c.icon)+'<div><strong>'+c.name+'</strong><small>'+note+'</small><p>'+describe(c.id)+'</p></div></div>'
   }
  }
- dialog('codex','武学谱','<div class="tabs"></div><div class="list">'+lines+'</div>','wide')
+ dialog('codex','武学谱','<div class="tabs"></div><div class="list">'+lines+'</div><div class="buttons">'+button('practice','演武场 · 试招')+'</div>','wide')
+ tap('practice',()=>start(true))
  tabs([...labels,'高手'],index,codex)
 }
 tap('codex',()=>codex(1))
@@ -160,9 +149,9 @@ function notice(s){
 let sounds=new Set()
 function event(kind,at,data={}){
  scene.event(kind,at,data)
- if(!sounds.has(kind)){sfx(kind);sounds.add(kind)}
+ if(sound&&audioCtx&&!sounds.has(kind)){combatSound(audioCtx,kind,data);sounds.add(kind)}
  if(['boss','notice','cast','learn'].includes(kind))notice(data.name)
- if(kind==='hurt')el('flash').animate([{opacity:1},{opacity:0}],{duration:250})
+ if(kind==='hurt'&&!scene.reduced)el('flash').animate([{opacity:1},{opacity:0}],{duration:250})
 }
 function tray(){
  let left='',right=''
@@ -181,10 +170,10 @@ function tray(){
 }
 function hud(){
  const p=g.p
- text('level',g.level);$('.hp s').style.transform='scaleX('+p.hp/p.max+')';$('.xp s').style.transform='scaleX('+g.xp/g.need+')'
+ text('level',g.practice?'练':g.level);$('.hp s').style.transform='scaleX('+p.hp/p.max+')';$('.xp s').style.transform='scaleX('+g.xp/g.need+')'
  const health=p.hp+' / '+p.max
  if($('.hp em').textContent!==health)$('.hp em').textContent=health
- text('time',fmt(g.t));text('points',number(g.score)+' 分');text('kills','击杀 '+g.kills)
+ text('time',fmt(g.t));text('points',g.practice?'演武场':number(g.score)+' 分');text('kills','击杀 '+g.kills)
  const boss=g.units.find(e=>e.boss)
  text('stage',boss?masters[boss.kind][0]+' · '+Math.ceil(100*boss.hp/boss.max)+'%':'高手来袭　'+Math.ceil((g.nextBoss-g.t)/HZ)+' 秒')
  for(const id of active)if(g.have[id]){
@@ -215,14 +204,14 @@ function choose(i){
 }
 function pause(){
  if(mode!=='play')return
- if(!g.t){g.step();scene.draw(g);hud()}
+ if(!g.t){scene.tick(g);g.step();scene.sync(g);scene.draw(g);hud()}
  mode='pause';resetControls();syncSound()
  const list=Object.keys(g.have).filter(id=>!id.startsWith('+')).map(id=>
   (g.have['+'+id]?cards['+'+id].name+'·绝':cards[id].name+' ×'+g.have[id])).join('　')
- dialog('pause','暂歇片刻','<p class="hint">'+fmt(g.t)+'　'+number(g.score)+' 分　击败高手 '+g.wins+' 位</p><p class="panelCopy">'+list+'</p>'+
+ dialog('pause',g.practice?'演武场':'暂歇片刻','<p class="hint">'+(g.practice?'试招不计入双榜 · 身法冷却 2 秒，其他神功 4 秒':fmt(g.t)+'　'+number(g.score)+' 分　击败高手 '+g.wins+' 位')+'</p><p class="panelCopy">'+list+'</p>'+
  '<p class="hint">攻击 ×'+g.power.toFixed(2)+'　防御 '+g.armor+'　暴击 '+Math.round(g.crit*100)+'%<br>经验 '+g.xp+' / '+g.need+'　拾取 '+g.radius+' 步</p>'+
- '<div class="buttons">'+button('resume','继续战斗')+button('finish','收剑结算','secondary')+'</div>'+button('mute',sound?'关闭声音':'开启声音','textlink'),'',false)
- tap('resume',resume);tap('finish',()=>finish('收剑归隐'));tap('mute',()=>{toggleSound();text('mute',sound?'关闭声音':'开启声音')})
+ '<div class="buttons">'+button('resume','继续战斗')+button('finish',g.practice?'退出试招':'收剑结算','secondary')+'</div>'+button('mute',sound?'关闭声音':'开启声音','textlink'),'',false)
+ tap('resume',resume);tap('finish',()=>g.practice?home():finish('收剑归隐'));tap('mute',()=>{toggleSound();text('mute',sound?'关闭声音':'开启声音')})
 }
 tap('pause',pause)
 function home(){
@@ -246,6 +235,10 @@ function finish(title){
  if(done)return
  done=true;mode='end';resetControls();syncSound()
  const result=g.result()
+ if(g.practice){
+  dialog('end','试招结束','<p class="hint">击败 '+g.wins+' 位高手 · 本场不计入双榜</p><div class="buttons">'+button('practice','再次试招')+button('back','返回首页','secondary')+'</div>','',false)
+  tap('practice',()=>start(true));tap('back',home);return
+ }
  if(!run){
   const b=best()
   localStorage.setItem('qs.best',JSON.stringify({score:Math.max(result.score,b.score),ticks:Math.max(result.ticks,b.ticks)}))
@@ -256,7 +249,8 @@ function finish(title){
  tap('again',start);tap('back',home)
  if(run)upload(run,{id:run.id,ticks:g.t,events:log})
 }
-async function start(){
+async function start(practice=false){
+ practice=practice===true
  if(mode!=='home'&&mode!=='end')return
  mode='loading';clearTimeout(toastTimer);el('toast').className=''
  if(!audioCtx&&window.AudioContext)audioCtx=new AudioContext()
@@ -264,33 +258,45 @@ async function start(){
  try{
   await sessionReady
   const assets=await art
-  if(account){
+  if(account&&!practice){
    run=await request('runs',{version:VERSION})
    run.submission=crypto.randomUUID()
   }else run=null
   scene=new Scene(canvas,assets)
-  g=new Game(run?.seed??crypto.getRandomValues(new Uint32Array(1))[0],event)
+  const Simulation=practice?Practice:Game
+  g=new Simulation(run?.seed??crypto.getRandomValues(new Uint32Array(1))[0],event)
   done=false;log=[];prevX=prevY=0
   text('notice','');text('intro',matchMedia('(pointer:coarse)').matches?'拖动移动 · 自动出招 · 靠近拾丹':'WASD 或方向键移动　·　自动出招　·　靠近拾丹')
+  if(practice)text('intro',matchMedia('(pointer:coarse)').matches?'拖动移动 · 右下角试招 · 不计排名':'试招　Q 冲刺　空格跳跃　E 法阵　R 吸血　·　不计排名')
+  el('play').classList.toggle('practice',practice)
   show('home',false);show('play',true);tray();hud();resume();scene.draw(g)
  }catch(e){home();if(!hasSession())setAccount(null);toast(e.message)}
 }
-tap('start',start)
+tap('start',()=>start())
+if(location.hash==='#practice')codex(2)
 function frame(now){
  if(mode==='play'){
-  acc+=Math.min(200,now-last);last=now
-  const stepped=acc>=1000/HZ
+  let elapsed=Math.min(150,Math.max(0,now-last));last=now
+  if(scene.stop>0){
+   const hold=Math.min(elapsed,scene.stop)
+   scene.stop-=hold;elapsed-=hold
+   if(scene.stop>0){requestAnimationFrame(frame);return}
+  }
+  acc+=elapsed
+  let stepped=false
   while(acc>=1000/HZ&&mode==='play'){
-   acc-=1000/HZ
+   acc-=1000/HZ;stepped=true
    const down=(a,b)=>Number(keys.has(a)||keys.has(b))
    const x=dx||100*(down('KeyD','ArrowRight')-down('KeyA','ArrowLeft'))
    const y=dy||100*(down('KeyS','ArrowDown')-down('KeyW','ArrowUp'))
-   if(x!==prevX||y!==prevY||pressed)log.push([g.t,x,y,pressed])
-   prevX=x;prevY=y;scene.tick();sounds.clear();g.step(x,y,pressed);pressed=0
+   if(!g.practice&&(x!==prevX||y!==prevY||pressed))log.push([g.t,x,y,pressed])
+   prevX=x;prevY=y;scene.tick(g);sounds.clear();g.step(x,y,pressed);scene.sync(g);pressed=0
    if(g.over)finish(g.reason)
    else if(g.choice)deal()
+   if(scene.stop>0){scene.held=g.t;break}
   }
-  if(stepped){scene.draw(g);hud()}
+  if(scene.held!==g.t||stepped)scene.draw(g,mode!=='play'||scene.stop>0?1:Math.min(1,acc*HZ/1000))
+  if(stepped)hud()
  }
  requestAnimationFrame(frame)
 }

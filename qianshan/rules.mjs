@@ -1,6 +1,7 @@
+import {issueInputs,playerBlade,approach,advanceStrike,burst} from './combat.mjs'
 // Fixed 30 Hz simulation shared by the view and the ranking verifier.
 // Inputs are quantized before stepping. Wall time and visual effects never consume game RNG.
-export const HZ=30, VERSION=1, MAX_TICKS=HZ*3600
+export const HZ=30, VERSION=2, MAX_TICKS=HZ*3600
 export const bounds={x:706,top:-416,bottom:524}
 const tau=Math.PI*2, clamp=(x,a,b)=>Math.max(a,Math.min(b,x))
 const round=x=>Math.round(x*1e6)/1e6
@@ -73,7 +74,8 @@ export const enemies=[
  ['山匪',25,58,10,10],['影刺',30,111,12,18],['弓手',38,63,13,25],['力士',105,51,21,40]
 ]
 export class Game {
- constructor(seed,emit=()=>{}){
+ constructor(seed,emit=()=>{},version=VERSION){
+  this.classic=version===1
   this.seed=seed>>>0; this.emit=emit
   this.t=0;this.score=0;this.level=1;this.kills=0;this.wins=0;this.xp=0;this.need=8
   this.p={x:0,y:40,hp:120,max:120,dx:1,dy:0,face:1,inv:0,jump:0,dash:0,swing:0}
@@ -178,11 +180,14 @@ export class Game {
   if(e.hp<=0)return 0
   const crit=this.random()<this.crit,value=Math.round(raw*this.power*(crit?2:1)),taken=Math.min(e.hp,value)
   e.hp-=value;e.flash=4
-  if(knock&&!e.boss){
+  if(knock&&!e.boss&&!this.classic){
+   const k=knock/dist(e,this.p)
+   e.pushX=(e.x-this.p.x)*k;e.pushY=(e.y-this.p.y)*k
+  }else if(knock&&!e.boss){
    const k=knock/dist(e,this.p)
    Object.assign(e,point(e.x+(e.x-this.p.x)*k,e.y+(e.y-this.p.y)*k))
   }
-  this.emit('hit',e,{value,crit})
+  this.emit('hit',e,{value,crit,knock})
   if(e.hp>0)return taken
   this.kills++;this.score+=e.points
   this.emit('kill',e,{boss:e.boss})
@@ -194,18 +199,29 @@ export class Game {
   if(this.random()<.016)drop('vacuum',0,-26)
   if(e.boss){
    this.wins++
-   const reward=masters[e.kind][2]
-   this.unlocked.add(reward)
-   this.items.push({x:e.x,y:e.y,type:'chest',reward,id:++this.serial})
-   this.emit('notice',e,{name:'高手已败 · 拾取金色宝箱'})
+   this.bossReward(e)
   }
   return taken
  }
- hurt(n){
+ bossReward(e){
+  const reward=masters[e.kind][2]
+  this.unlocked.add(reward)
+  this.items.push({x:e.x,y:e.y,type:'chest',reward,id:++this.serial})
+  this.emit('notice',e,{name:'高手已败 · 拾取金色宝箱'})
+ }
+ hurt(n,source){
   const p=this.p
-  if(p.inv>0||p.jump>0||p.dash>0||this.over)return
+  if(this.over)return
+  if(p.inv>0||p.jump>0||p.dash>0){
+   // Only an actual collision in the first 200 ms of an evade earns the cue.
+   if(this.t-p.evadeAt<6&&p.evadeCue!==p.evadeAt){
+    p.evadeCue=p.evadeAt
+    this.emit('evade',p)
+   }
+   return
+  }
   const value=Math.max(1,n-this.armor)
-  p.hp=Math.max(0,p.hp-value);p.inv=19;this.emit('hurt',p,{value})
+  p.hp=Math.max(0,p.hp-value);p.inv=19;this.emit('hurt',p,{value,angle:source?Math.atan2(p.y-source.y,p.x-source.x):0})
   if(!p.hp){this.over=true;this.reason='力战而竭'}
  }
  collect(){
@@ -232,6 +248,10 @@ export class Game {
   if(!n||this.cd[id]>0||(id==='dash'||id==='jump')&&(p.dash||p.jump))return
   this.cd[id]=cooldown(id,n,plus)
   this.emit('cast',p,{id,name:cards[plus?'+'+id:id].name})
+  if(!this.classic){
+   if(id==='dash'||id==='jump')p.evadeAt=this.t
+   if(id==='array'||id==='drain')p.gesture={id,start:this.t}
+  }
   if(id==='dash'){p.dash=8;p.inv=14;p.vx=p.dx;p.vy=p.dy;p.sliced=new Set()}
   if(id==='jump'){
    p.jump=27
@@ -256,11 +276,13 @@ export class Game {
   for(const k of ['inv','swing'])if(p[k])p[k]--
   p.moving=!!(x||y)
   if(p.moving){p.dx=x/m;p.dy=y/m;if(x)p.face=Math.sign(x)}
-  for(let i=0;i<4;i++)if(mask&(1<<i))this.cast(active[i])
+  if(!this.classic)issueInputs(this,mask,active)
+  else for(let i=0;i<4;i++)if(mask&(1<<i))this.cast(active[i])
   const speed=this.speed*(p.jump?1.65:1)
   if(p.dash){
    this.emit('ghost',p,{face:p.face})
-   Object.assign(p,point(p.x+p.vx*31,p.y+p.vy*31))
+   const stride=this.classic?31:burst[8-p.dash]
+   Object.assign(p,point(p.x+p.vx*stride,p.y+p.vy*stride))
    for(const e of this.near(p,81*this.range))if(!p.sliced.has(e.id)){
     p.sliced.add(e.id);this.hit(e,(68+this.have.dash*42)*(this.have['+dash']?2:1))
    }
@@ -269,7 +291,7 @@ export class Game {
   if(p.jump&&!--p.jump){
    const r=221*this.range
    for(const e of this.near(p,r))this.hit(e,(90+this.have.jump*40)*(this.have['+jump']?2:1),65)
-   this.emit('land',p,{r});p.inv=8
+   this.emit('land',p,{r});p.inv=8;p.landed=this.t
   }
  }
  orbits(){
@@ -285,13 +307,18 @@ export class Game {
    for(const e of this.near(orb,44*this.range))this.hit(e,(7+4*h.ring)*(h['+ring']?2:1))
   }
   const targets=this.near(p,640*this.range).sort((a,b)=>dist(p,a)-dist(p,b))
+  if(!this.classic)playerBlade(this,targets)
   if(!targets.length)return
   const first=targets[0],angle=round(Math.atan2(first.y-p.y,first.x-p.x))
   for(const id of Object.keys(skills)){
    const n=h[id],plus=h['+'+id]
    if(!n||this.cd[id]||id==='ring')continue
-   const ready=frames=>this.cd[id]=Math.round(frames/this.rate)
+   const ready=frames=>{
+    this.cd[id]=Math.round(frames/this.rate)
+    if(!this.classic&&(!p.offhand||this.t-p.offhand.start>6))p.offhand={id,start:this.t,angle}
+   }
    if(id==='blade'){
+    if(!this.classic)continue
     const r=(151+13*n)*this.range
     if(dist(first,p)>r)continue
     ready(22-n);p.swing=7;p.face=first.x<p.x?-1:1
@@ -351,15 +378,29 @@ export class Game {
    if(e.hp<=0)continue
    e.age++
    if(e.flash)e.flash--
-   if(e.stun){e.stun--;continue}
+   if(!this.classic&&e.pushX!==undefined){
+    Object.assign(e,point(e.x+e.pushX*.44,e.y+e.pushY*.44))
+    e.pushX*=.56;e.pushY*=.56
+    if(Math.abs(e.pushX)+Math.abs(e.pushY)<.4)e.pushX=e.pushY=undefined
+   }
+   if(e.stun){
+    if(e.action&&e.action.strike>=this.t){e.action.start++;e.action.strike++;e.action.end++}
+    e.stun--;continue
+   }
    const d=dist(e,p),nx=(p.x-e.x)/d,ny=(p.y-e.y)/d
    const ranged=!e.boss&&e.kind===2
    const speed=e.speed*(e.chill>0?.32:1)
    if(e.chill)e.chill--
-   if(!e.busy){
+   if(!this.classic){
+    if(!e.busy){
+     e.cd--
+     advanceStrike(this,e,point)
+     approach(this,e,d,nx,ny,speed,point)
+    }
+   }else if(!e.busy){
     e.face=nx<0?-1:1
     if(d>(ranged?310:25))Object.assign(e,point(e.x+nx*speed,e.y+ny*speed))
-    if(e.age>12&&d<(e.boss?51:32))this.hurt(e.damage)
+    if(e.age>12&&d<(e.boss?51:32))this.hurt(e.damage,e)
     if(--e.cd<=0){
      if(ranged&&d<590){this.hostileShot(e,round(Math.atan2(ny,nx)),7);e.cd=80}
      if(e.boss){
@@ -390,26 +431,32 @@ export class Game {
   this.attacks=this.attacks.filter(a=>{
    const {e,kind,r}=a
    if(e.hp<=0)return false
-   if(--a.delay>0)return true
+   --a.delay
+   if(!this.classic&&kind===2&&a.delay>0&&a.delay<23){
+    const u=(23-a.delay)/23
+    e.x=a.sx+(a.x-a.sx)*u;e.y=a.sy+(a.y-a.sy)*u
+   }
+   if(a.delay>0)return true
    if(kind===1){
+    if(!this.classic)this.emit('ghost',e,{angle:e.ultimate.angle})
     Object.assign(e,point(e.x+(a.x-a.sx)/9,e.y+(a.y-a.sy)/9))
-    if(dist(e,p)<r)this.hurt(e.damage)
+    if(dist(e,p)<r)this.hurt(e.damage,e)
     if(a.delay>-8)return true
    }else if(kind===3){
     for(let i=0;i<16;i++)this.hostileShot(e,tau*i/16,6)
-    if(dist(a,p)<r)this.hurt(e.damage)
+    if(dist(a,p)<r)this.hurt(e.damage,e)
    }else{
     if(kind===2)Object.assign(e,point(a.x,a.y))
-    if(dist(a,p)<r){this.hurt(e.damage);if(kind===0)e.hp=Math.min(e.max,e.hp+20)}
+    if(dist(a,p)<r){this.hurt(e.damage,e);if(kind===0)e.hp=Math.min(e.max,e.hp+20)}
    }
-   this.emit('enemy',a,{r})
+   this.emit('enemy',a,{r,style:kind})
    e.busy=false;return false
   })
   this.shots=this.shots.filter(s=>{
    if(s.delay>0){s.delay--;return true}
    s.x+=s.dx;s.y+=s.dy
    if(s.enemy){
-    if(dist(s,p)<24){this.hurt(s.value);return false}
+    if(dist(s,p)<24){this.hurt(s.value,s);return false}
    }else for(const e of this.near(s,27)){
     if(s.hits.has(e.id))continue
     this.hit(e,s.value);s.hits.add(e.id)
@@ -430,8 +477,8 @@ export class Game {
 }
 
 // Event format [tick, x, y, pressedMask] or [tick, choiceIndex]. Missing direction repeats.
-export function replay(seed,ticks,events){
- const g=new Game(seed)
+export function replay(seed,ticks,events,version=VERSION){
+ const g=new Game(seed,undefined,version)
  if(!Number.isInteger(ticks)||ticks<1||ticks>MAX_TICKS||!Array.isArray(events)||events.length>ticks*2+64)
   throw new Error('无效对局')
  let x=0,y=0,i=0

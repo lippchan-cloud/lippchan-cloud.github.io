@@ -74,9 +74,9 @@ function mine(by,user){
  const {rank}=query('SELECT 1+count(*) rank FROM best WHERE kind=? AND ('+key+'>? OR ('+key+'=? AND (achieved,player)<(?,?)))',by,r[key],r[key],r.achieved,user.id)
  return {name:user.name,score:r.score,ticks:r.ticks,rank,mine:true}
 }
-function verify(seed,ticks,events){
+function verify(seed,ticks,events,version){
  return new Promise((resolve,reject)=>{
-  const w=new Worker(new URL('./verify.mjs',import.meta.url),{workerData:{seed,ticks,events},resourceLimits:{maxOldGenerationSizeMb:96}})
+  const w=new Worker(new URL('./verify.mjs',import.meta.url),{workerData:{seed,ticks,events,version},resourceLimits:{maxOldGenerationSizeMb:96}})
   const timer=setTimeout(()=>{w.terminate();resolve(null)},12000)
   w.once('message',resolve);w.once('error',reject);w.once('exit',()=>{clearTimeout(timer);resolve(null)})
  })
@@ -84,13 +84,13 @@ function verify(seed,ticks,events){
 async function settle(user,{id,ticks,events}){
  check(typeof id==='string'&&Number.isInteger(ticks)&&ticks>=1&&ticks<=MAX_TICKS&&Array.isArray(events)&&events.length<=ticks*2+64)
  const run=query('SELECT seed,started,version,result FROM runs WHERE id=? AND player=?',id,user.id)
- check(run&&run.version===VERSION,'对局已失效',10110)
+ check(run&&[1,VERSION].includes(run.version),'对局已失效',10110)
  if(run.result)return JSON.parse(run.result)
  check(Date.now()-run.started+1500>=ticks*1000/HZ,'对局时长校验失败',10111)
  check(!running.has(id)&&workers<2,'战绩核验繁忙，请稍后重试',10112)
  running.add(id);workers++
  let result
- try{result=await verify(run.seed,ticks,events)}finally{running.delete(id);workers--}
+ try{result=await verify(run.seed,ticks,events,run.version)}finally{running.delete(id);workers--}
  check(result,'操作记录未通过复核',10113)
  db.exec('BEGIN IMMEDIATE')
  try{

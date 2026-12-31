@@ -1,6 +1,6 @@
 # 《一剑千山》美术与声音
 
-以下为内置 imagegen 的最终提示词。WebP 文件位于 [qianshan/assets](../../qianshan/assets/)。战场使用独立的角色图集、地面投影、按纵深排序的场景、招式轨迹和跳跃高度。
+以下为内置 imagegen 的最终提示词。WebP 文件位于 [qianshan/assets](../../qianshan/assets/)。第一版使用 fighters.webp 角色图集。第二版保留图集作为造型参考，战斗时由 [motion.mjs](../../qianshan/motion.mjs) 计算手脚、躯干、剑尖和衣摆的空间位置，[actors.mjs](../../qianshan/actors.mjs) 按纵深绘制。画面在相邻战斗时刻间插值，剑光沿实际剑尖取样。主角和高手持续计算骨架，围攻时缓存普通敌人的常用姿态。
 
 ## cover.webp
 
