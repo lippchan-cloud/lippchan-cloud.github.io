@@ -129,6 +129,7 @@ function best(){return JSON.parse(localStorage.getItem('qs.best')||'{"score":0,"
 function records(r){return '<div class="statline"><p>最高得分<b>'+number(r.score)+'</b></p><p>最长存活<b>'+fmt(r.ticks)+'</b></p></div>'}
 tap('account',async()=>{
  await sessionReady
+ if(mode!=='home')return
  if(!account)return login()
  dialog('profile',escape(account.name),records(account)+'<p class="hint">账号纪录 · 双榜独立计算</p><div class="buttons">'+button('board','江湖榜')+button('logout','退出登录','secondary')+'</div>')
  tap('logout',async()=>{try{await request('logout');setAccount(null);dismiss()}catch(e){toast(e.message);if(!hasSession()){dismiss();setAccount(null)}}})
@@ -181,12 +182,13 @@ function tray(){
 function hud(){
  const p=g.p
  text('level',g.level);$('.hp s').style.transform='scaleX('+p.hp/p.max+')';$('.xp s').style.transform='scaleX('+g.xp/g.need+')'
- $('.hp em').textContent=p.hp+' / '+p.max
+ const health=p.hp+' / '+p.max
+ if($('.hp em').textContent!==health)$('.hp em').textContent=health
  text('time',fmt(g.t));text('points',number(g.score)+' 分');text('kills','击杀 '+g.kills)
  const boss=g.units.find(e=>e.boss)
  text('stage',boss?masters[boss.kind][0]+' · '+Math.ceil(100*boss.hp/boss.max)+'%':'高手来袭　'+Math.ceil((g.nextBoss-g.t)/HZ)+' 秒')
  for(const id of active)if(g.have[id]){
-  const cd=el('cd'+id);cd.hidden=!g.cd[id];cd.textContent=Math.ceil(g.cd[id]/HZ)
+  const cd=el('cd'+id);cd.hidden=!g.cd[id];text('cd'+id,Math.ceil(g.cd[id]/HZ))
  }
  if(g.t>165&&el('intro').textContent)text('intro','')
 }
@@ -213,6 +215,7 @@ function choose(i){
 }
 function pause(){
  if(mode!=='play')return
+ if(!g.t){g.step();scene.draw(g);hud()}
  mode='pause';resetControls();syncSound()
  const list=Object.keys(g.have).filter(id=>!id.startsWith('+')).map(id=>
   (g.have['+'+id]?cards['+'+id].name+'·绝':cards[id].name+' ×'+g.have[id])).join('　')
@@ -255,7 +258,7 @@ function finish(title){
 }
 async function start(){
  if(mode!=='home'&&mode!=='end')return
- mode='loading'
+ mode='loading';clearTimeout(toastTimer);el('toast').className=''
  if(!audioCtx&&window.AudioContext)audioCtx=new AudioContext()
  audioCtx?.resume();syncSound()
  try{
@@ -276,6 +279,7 @@ tap('start',start)
 function frame(now){
  if(mode==='play'){
   acc+=Math.min(200,now-last);last=now
+  const stepped=acc>=1000/HZ
   while(acc>=1000/HZ&&mode==='play'){
    acc-=1000/HZ
    const down=(a,b)=>Number(keys.has(a)||keys.has(b))
@@ -286,7 +290,7 @@ function frame(now){
    if(g.over)finish(g.reason)
    else if(g.choice)deal()
   }
-  scene.draw(g);hud()
+  if(stepped){scene.draw(g);hud()}
  }
  requestAnimationFrame(frame)
 }
