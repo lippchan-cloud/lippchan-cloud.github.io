@@ -17,7 +17,7 @@
 | 游戏 | 玩法 | 开始游戏 |
 | --- | --- | --- |
 | [一剑千山](https://lippchan-cloud.github.io/qianshan/) | 武侠生存肉鸽，登录可挑战得分与存活双榜 | [在线试玩](https://lippchan-cloud.github.io/qianshan/) · [备用入口](https://150.158.83.85/qianshan/) |
-| [风灯群岛](https://lippchan-cloud.github.io/windpost/) | 500 种精灵、八岛试炼、三种结局，支持游客和账号存档 | [在线试玩](https://150.158.83.85/windpost/) |
+| [风灯群岛](https://lippchan-cloud.github.io/windpost/) | 500 种精灵、三只组队、八岛探索与三种结局，支持游客和账号存档 | [在线试玩](https://150.158.83.85/windpost/) |
 | [一竿山水](https://lippchan-cloud.github.io/fishing/) | 台钓与路亚，18 处钓场，256 种鱼 | [在线试玩](https://lippchan-cloud.github.io/fishing/) · [备用入口](https://150.158.83.85/fishing/) |
 | [赤线追击](https://lippchan-cloud.github.io/redline/) | 3D 漂移竞速，支持改键和手机触控 | [在线试玩](https://lippchan-cloud.github.io/redline/) · [备用入口](https://150.158.83.85/redline/) |
 | [灰烬之钟](https://github.com/lippchan-cloud/ashbell) | 中世纪单机动作 RPG | [下载 macOS 或 Windows 版](https://github.com/lippchan-cloud/ashbell/releases/latest) |
