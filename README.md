@@ -20,7 +20,7 @@
 | [风灯群岛](https://lippchan-cloud.github.io/windpost/) | 500 种精灵、三只组队、八岛探索与三种结局，支持游客和账号存档 | [在线试玩](https://150.158.83.85/windpost/) |
 | [一竿山水](https://lippchan-cloud.github.io/fishing/) | 台钓与路亚，18 处钓场，256 种鱼 | [在线试玩](https://lippchan-cloud.github.io/fishing/) · [备用入口](https://150.158.83.85/fishing/) |
 | [赤线追击](https://lippchan-cloud.github.io/redline/) | 3D 漂移竞速，支持改键和手机触控 | [在线试玩](https://lippchan-cloud.github.io/redline/) · [备用入口](https://150.158.83.85/redline/) |
-| [灰烬之钟](https://github.com/lippchan-cloud/ashbell) | 中世纪单机动作 RPG | [下载 macOS 或 Windows 版](https://github.com/lippchan-cloud/ashbell/releases/latest) |
+| [灰烬之钟](https://github.com/lippchan-cloud/ashbell) | 中世纪 3D 动作 RPG，支持离线和云存档 | [下载 macOS 或 Windows 版](https://github.com/lippchan-cloud/ashbell/releases/latest) |
 | [裂空对决](https://github.com/lippchan-cloud/breakrush) | 单人或双人街机格斗 | [在线试玩](https://lippchan-cloud.github.io/breakrush/) · [下载](https://github.com/lippchan-cloud/breakrush/releases/latest) |
 | [星陨战线](https://github.com/lippchan-cloud/starfall) | 纵版弹幕射击，首章 20 关免登录 | [在线试玩](https://150.158.83.85/starfall/) · [本地运行包](https://github.com/lippchan-cloud/starfall/releases/latest) |
 | [三国 · 烽火行](https://github.com/lippchan-cloud/sanguo-wind) | v1.1.0 借将与空战，60 关像素动作 RPG | [在线试玩](https://150.158.83.85/sanguo-wind/) · [下载](https://github.com/lippchan-cloud/sanguo-wind/releases/latest) |
