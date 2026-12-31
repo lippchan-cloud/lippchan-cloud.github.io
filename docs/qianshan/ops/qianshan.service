@@ -1,0 +1,29 @@
+[Unit]
+Description=Qianshan run verification and rankings
+After=network.target
+
+[Service]
+DynamicUser=true
+StateDirectory=qianshan
+StateDirectoryMode=0700
+UMask=0077
+WorkingDirectory=/opt/qianshan/current
+Environment=PORT=4207
+Environment=DB_PATH=/var/lib/qianshan/players.sqlite3
+Environment=PRODUCTION=1
+ExecStart=/opt/qianshan/runtime/node /opt/qianshan/current/docs/qianshan/server.mjs
+Restart=on-failure
+RestartSec=3
+PrivateTmp=true
+NoNewPrivileges=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectControlGroups=true
+ProtectKernelTunables=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+MemoryMax=480M
+TasksMax=80
+
+[Install]
+WantedBy=multi-user.target

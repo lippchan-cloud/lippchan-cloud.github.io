@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1e2423">
+<title>一剑千山 · 武侠生存肉鸽</title>
+<meta name="description" content="一人一剑，独战群雄。拾丹悟道，挑战武林高手，修炼神功，在千山之巅留下你的名字。支持手机与电脑。">
+<link rel="icon" href="./assets/seal.svg">
+<link rel="preload" href="./assets/cover.webp" as="image">
+<link rel="stylesheet" href="./game.css">
+</head>
+<body>
+<main id="home">
+ <div class="painting"></div><div id="wind" aria-hidden="true"></div>
+ <div class="toolbar">
+  <button id="account" class="profile"><span class="portrait"></span><span id="username">侠客登录</span><i data-icon="next"></i></button>
+  <div class="tools">
+   <button id="sound" class="round" aria-label="音效与配乐" title="音效与配乐"></button>
+   <button id="screen" class="round" aria-label="切换全屏" title="切换全屏"><i data-icon="full"></i></button>
+   <button id="help" class="round" aria-label="玩法说明" title="玩法说明"><i data-icon="help"></i></button>
+  </div>
+ </div>
+ <section class="menu">
+  <h1><img src="./assets/title.webp" alt="一剑千山"><span class="seal">武侠</span></h1>
+  <p class="motto"><b></b>一人一剑　独战群雄<b></b></p>
+  <button id="start" class="brush"><i data-icon="swords"></i>踏入江湖</button>
+  <nav>
+   <button id="codex"><i data-icon="book"></i>武学谱</button><span></span>
+   <button id="rank"><i data-icon="rank"></i>江湖榜</button>
+  </nav>
+ </section>
+</main>
+<main id="play" hidden>
+ <canvas id="field" aria-label="千山之巅演武场"></canvas>
+ <div id="hud">
+  <div class="bars">
+   <strong id="level"></strong>
+   <div><div class="hp"><s></s><em></em></div><div class="xp"><s></s></div></div>
+  </div>
+  <div class="clock"><strong id="time"></strong><small id="stage"></small></div>
+  <div class="score"><span id="points"></span><small id="kills"></small></div>
+  <button id="pause" class="round" aria-label="暂停"><i data-icon="pause"></i></button>
+  <div id="passives"></div><div id="actives"></div><div id="stick"><span></span></div>
+  <div id="intro"></div><div id="notice"></div><div id="flash"></div>
+ </div>
+</main>
+<div id="veil" hidden><section id="panel" role="dialog" aria-modal="true" aria-labelledby="headline"></section></div>
+<div role="status" id="toast"></div>
+<script type="module" src="./app.mjs"></script>
+</body></html>

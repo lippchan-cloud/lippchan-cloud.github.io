@@ -1,0 +1,25 @@
+const paths={
+ next:'M9 5l7 7-7 7',close:'M5 5l14 14M5 19 19 5',pause:'M8 5v14M16 5v14',
+ full:'M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5',help:'M8 8a4 4 0 1 1 6 3.46Q12 12.5 12 15m0 3v.4',
+ audio:'M3 9h4l5-5v16l-5-5H3ZM16 8q4 4 0 8m3-11q6 7 0 14',
+ mute:'M3 9h4l5-5v16l-5-5H3Zm13 1 5 5m0-5-5 5',
+ swords:'M3 3l4 1 12 13-2 2L4 7Zm12 16 5-5m-1 5 2 2M14 8l4-4 3-1-1 4-4 4M4 14l6 6m-7 1 6-6',
+ sword:'M5 16 17 4l5-2-2 5L8 19M3 13l8 8m-9 1 5-5',
+ book:'M5 3h14v17H5a2 2 0 0 1-2-2V5q0-2 2-2Zm-2 15q0-2 2-2h14M8 3v13m4-9h4m-4 3h3',
+ rank:'M7 4h10v7a5 5 0 0 1-10 0Zm0 2H3q0 7 5 7m9-7h4q0 7-5 7m-4 3v4m-5 1h10',
+ mountain:'M2 19 10 4l5 9 3-5 5 11ZM7 11l3 2 3-2',
+ star:'M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3ZM19 3l2 2M3 19l2 2',
+ shield:'M12 2 3 6q0 12 9 16 9-4 9-16ZM12 6v12',
+ heart:'M12 21 3 12C-2 4 8 0 12 7c4-7 14-3 9 5Z',
+ magnet:'M4 5v8a8 8 0 1 0 16 0V5h-5v8a3 3 0 1 1-6 0V5ZM4 9h5m6 0h5',
+ range:'M2 12h6m8 0h6M12 2v6m0 8v6M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0',
+ bolt:'M14 2 4 14h7l-1 8 10-13h-7Z',
+ wing:'M3 20Q3 6 22 3q-1 5-10 7h6q-3 5-10 5l5 1q-4 4-10 4Z',
+ snow:'M12 2v20M3 7l18 10m0-10L3 17M9 4l3 3 3-3m-6 16 3-3 3 3M4 10l4 0-1-4m13 8h-4l1 4',
+ fire:'M13 2Q6 6 8 13L5 9C-1 25 22 26 20 12l-4-5-2 4Q11 7 13 2Z',
+ ring:'M3 13C-1 0 22-1 19 12Q15 7 10 9ZM21 11C25 24 2 25 5 12Q9 17 14 15Z',
+ drop:'M12 2Q-3 20 12 22 27 20 12 2ZM8 14q0 3 3 4',
+ gem:'M2 9l5-6h10l5 6-10 13ZM2 9h20M9 9l3-6 3 6-3 13Z',
+ refresh:'M3 11a9 9 0 0 1 16-5l2 3m0-6v6h-6m6 4a9 9 0 0 1-16 5l-2-3m0 6v-6h6'
+}
+export const icon=id=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[id]+'"/></svg>'

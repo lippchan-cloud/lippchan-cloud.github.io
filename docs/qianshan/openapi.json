@@ -1,0 +1,839 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "一剑千山",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://150.158.83.85/qianshan"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "session": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/api/v1/register": {
+      "post": {
+        "summary": "注册",
+        "description": "创建侠名并建立会话。",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "requestId",
+                  "timestamp",
+                  "request"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string",
+                    "description": "UUID v4 幂等编号",
+                    "format": "uuid"
+                  },
+                  "timestamp": {
+                    "type": "integer",
+                    "description": "毫秒时间戳"
+                  },
+                  "request": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "password"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "公开侠名，2 至 16 位汉字、字母、数字或下划线"
+                      },
+                      "password": {
+                        "type": "string",
+                        "description": "8 至 72 位密码"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功或业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "msg",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "成功为 200，业务错误为五位码"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "description": "中文提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "score",
+                        "ticks",
+                        "token"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "公开侠名，2 至 16 位汉字、字母、数字或下划线"
+                        },
+                        "score": {
+                          "type": "integer",
+                          "description": "最佳得分"
+                        },
+                        "ticks": {
+                          "type": "integer",
+                          "description": "最长存活帧数"
+                        },
+                        "token": {
+                          "type": "string",
+                          "description": "会话凭证"
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "协议错误，code 与 HTTP 状态一致，data 为 null"
+          }
+        }
+      }
+    },
+    "/api/v1/login": {
+      "post": {
+        "summary": "登录",
+        "description": "校验密码后建立会话。",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "requestId",
+                  "timestamp",
+                  "request"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string",
+                    "description": "UUID v4 幂等编号",
+                    "format": "uuid"
+                  },
+                  "timestamp": {
+                    "type": "integer",
+                    "description": "毫秒时间戳"
+                  },
+                  "request": {
+                    "type": "object",
+                    "required": [
+                      "name",
+                      "password"
+                    ],
+                    "properties": {
+                      "name": {
+                        "type": "string",
+                        "description": "公开侠名，2 至 16 位汉字、字母、数字或下划线"
+                      },
+                      "password": {
+                        "type": "string",
+                        "description": "8 至 72 位密码"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功或业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "msg",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "成功为 200，业务错误为五位码"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "description": "中文提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "score",
+                        "ticks",
+                        "token"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "公开侠名，2 至 16 位汉字、字母、数字或下划线"
+                        },
+                        "score": {
+                          "type": "integer",
+                          "description": "最佳得分"
+                        },
+                        "ticks": {
+                          "type": "integer",
+                          "description": "最长存活帧数"
+                        },
+                        "token": {
+                          "type": "string",
+                          "description": "会话凭证"
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "协议错误，code 与 HTTP 状态一致，data 为 null"
+          }
+        }
+      }
+    },
+    "/api/v1/me": {
+      "post": {
+        "summary": "读取账号",
+        "description": "读取个人最佳成绩。",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "requestId",
+                  "timestamp",
+                  "request"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string",
+                    "description": "UUID v4 幂等编号",
+                    "format": "uuid"
+                  },
+                  "timestamp": {
+                    "type": "integer",
+                    "description": "毫秒时间戳"
+                  },
+                  "request": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功或业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "msg",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "成功为 200，业务错误为五位码"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "description": "中文提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "name",
+                        "score",
+                        "ticks"
+                      ],
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "description": "公开侠名，2 至 16 位汉字、字母、数字或下划线"
+                        },
+                        "score": {
+                          "type": "integer",
+                          "description": "最佳得分"
+                        },
+                        "ticks": {
+                          "type": "integer",
+                          "description": "最长存活帧数"
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "协议错误，code 与 HTTP 状态一致，data 为 null"
+          }
+        }
+      }
+    },
+    "/api/v1/logout": {
+      "post": {
+        "summary": "登出",
+        "description": "立即注销本次会话。",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "requestId",
+                  "timestamp",
+                  "request"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string",
+                    "description": "UUID v4 幂等编号",
+                    "format": "uuid"
+                  },
+                  "timestamp": {
+                    "type": "integer",
+                    "description": "毫秒时间戳"
+                  },
+                  "request": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {}
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功或业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "msg",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "成功为 200，业务错误为五位码"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "description": "中文提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [],
+                      "properties": {},
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "协议错误，code 与 HTTP 状态一致，data 为 null"
+          }
+        }
+      }
+    },
+    "/api/v1/runs": {
+      "post": {
+        "summary": "开局",
+        "description": "生成对局种子。",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "requestId",
+                  "timestamp",
+                  "request"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string",
+                    "description": "UUID v4 幂等编号",
+                    "format": "uuid"
+                  },
+                  "timestamp": {
+                    "type": "integer",
+                    "description": "毫秒时间戳"
+                  },
+                  "request": {
+                    "type": "object",
+                    "required": [
+                      "version"
+                    ],
+                    "properties": {
+                      "version": {
+                        "type": "integer",
+                        "description": "当前战斗规则版本"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功或业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "msg",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "成功为 200，业务错误为五位码"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "description": "中文提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "id",
+                        "seed"
+                      ],
+                      "properties": {
+                        "id": {
+                          "type": "string",
+                          "description": "对局编号"
+                        },
+                        "seed": {
+                          "type": "integer",
+                          "description": "32 位无符号随机种子"
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "协议错误，code 与 HTTP 状态一致，data 为 null"
+          }
+        }
+      }
+    },
+    "/api/v1/settle": {
+      "post": {
+        "summary": "结算",
+        "description": "回放全部输入并更新双榜。同一对局只结算一次。",
+        "security": [
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "requestId",
+                  "timestamp",
+                  "request"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string",
+                    "description": "UUID v4 幂等编号",
+                    "format": "uuid"
+                  },
+                  "timestamp": {
+                    "type": "integer",
+                    "description": "毫秒时间戳"
+                  },
+                  "request": {
+                    "type": "object",
+                    "required": [
+                      "id",
+                      "ticks",
+                      "events"
+                    ],
+                    "properties": {
+                      "id": {
+                        "type": "string",
+                        "description": "对局编号"
+                      },
+                      "ticks": {
+                        "type": "integer",
+                        "description": "战斗帧数，30 帧为一秒"
+                      },
+                      "events": {
+                        "type": "array",
+                        "description": "按时间排序的 [帧,x,y,施放位图] 或 [帧,卡牌下标]。方向每轴 −100 至 100，施放位依次为 Q、空格、E、R。卡牌从 0 开始，−1 表示刷新。",
+                        "items": {
+                          "type": "array",
+                          "items": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功或业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "msg",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "成功为 200，业务错误为五位码"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "description": "中文提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "scoreRank",
+                        "timeRank",
+                        "user",
+                        "result"
+                      ],
+                      "properties": {
+                        "scoreRank": {
+                          "type": "integer",
+                          "description": "个人得分榜名次"
+                        },
+                        "timeRank": {
+                          "type": "integer",
+                          "description": "个人存活榜名次"
+                        },
+                        "user": {
+                          "type": "object",
+                          "required": [
+                            "name",
+                            "score",
+                            "ticks"
+                          ],
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "description": "公开侠名，2 至 16 位汉字、字母、数字或下划线"
+                            },
+                            "score": {
+                              "type": "integer",
+                              "description": "最佳得分"
+                            },
+                            "ticks": {
+                              "type": "integer",
+                              "description": "最长存活帧数"
+                            }
+                          }
+                        },
+                        "result": {
+                          "type": "object",
+                          "required": [
+                            "score",
+                            "ticks",
+                            "kills",
+                            "bosses",
+                            "level"
+                          ],
+                          "properties": {
+                            "score": {
+                              "type": "integer",
+                              "description": "单局得分"
+                            },
+                            "ticks": {
+                              "type": "integer",
+                              "description": "战斗帧数，30 帧为一秒"
+                            },
+                            "kills": {
+                              "type": "integer",
+                              "description": "击杀数"
+                            },
+                            "bosses": {
+                              "type": "integer",
+                              "description": "击败高手数"
+                            },
+                            "level": {
+                              "type": "integer",
+                              "description": "等级"
+                            }
+                          }
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "协议错误，code 与 HTTP 状态一致，data 为 null"
+          }
+        }
+      }
+    },
+    "/api/v1/leaders": {
+      "post": {
+        "summary": "榜单",
+        "description": "公开前 50 名。携带有效会话时附个人名次。",
+        "security": [
+          {},
+          {
+            "session": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "requestId",
+                  "timestamp",
+                  "request"
+                ],
+                "properties": {
+                  "requestId": {
+                    "type": "string",
+                    "description": "UUID v4 幂等编号",
+                    "format": "uuid"
+                  },
+                  "timestamp": {
+                    "type": "integer",
+                    "description": "毫秒时间戳"
+                  },
+                  "request": {
+                    "type": "object",
+                    "required": [
+                      "by"
+                    ],
+                    "properties": {
+                      "by": {
+                        "type": "string",
+                        "description": "按得分或时间排名",
+                        "enum": [
+                          "score",
+                          "time"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功或业务错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": [
+                    "code",
+                    "msg",
+                    "data"
+                  ],
+                  "properties": {
+                    "code": {
+                      "type": "integer",
+                      "description": "成功为 200，业务错误为五位码"
+                    },
+                    "msg": {
+                      "type": "string",
+                      "description": "中文提示"
+                    },
+                    "data": {
+                      "type": "object",
+                      "required": [
+                        "rows",
+                        "mine"
+                      ],
+                      "properties": {
+                        "rows": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "rank",
+                              "name",
+                              "score",
+                              "ticks",
+                              "mine"
+                            ],
+                            "properties": {
+                              "rank": {
+                                "type": "integer",
+                                "description": "名次"
+                              },
+                              "name": {
+                                "type": "string",
+                                "description": "公开侠名，2 至 16 位汉字、字母、数字或下划线"
+                              },
+                              "score": {
+                                "type": "integer",
+                                "description": "单局得分"
+                              },
+                              "ticks": {
+                                "type": "integer",
+                                "description": "战斗帧数，30 帧为一秒"
+                              },
+                              "mine": {
+                                "type": "boolean",
+                                "description": "是否为本人"
+                              }
+                            }
+                          }
+                        },
+                        "mine": {
+                          "type": "object",
+                          "required": [
+                            "rank",
+                            "name",
+                            "score",
+                            "ticks",
+                            "mine"
+                          ],
+                          "properties": {
+                            "rank": {
+                              "type": "integer",
+                              "description": "名次"
+                            },
+                            "name": {
+                              "type": "string",
+                              "description": "公开侠名，2 至 16 位汉字、字母、数字或下划线"
+                            },
+                            "score": {
+                              "type": "integer",
+                              "description": "单局得分"
+                            },
+                            "ticks": {
+                              "type": "integer",
+                              "description": "战斗帧数，30 帧为一秒"
+                            },
+                            "mine": {
+                              "type": "boolean",
+                              "description": "是否为本人"
+                            }
+                          },
+                          "nullable": true
+                        }
+                      },
+                      "nullable": true
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "协议错误，code 与 HTTP 状态一致，data 为 null"
+          }
+        }
+      }
+    }
+  }
+}

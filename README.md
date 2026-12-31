@@ -16,6 +16,7 @@
 
 | 游戏 | 玩法 | 开始游戏 |
 | --- | --- | --- |
+| [一剑千山](https://lippchan-cloud.github.io/qianshan/) | 武侠生存肉鸽，登录可挑战得分与存活双榜 | [在线试玩](https://lippchan-cloud.github.io/qianshan/) · [备用入口](https://150.158.83.85/qianshan/) |
 | [风灯群岛](https://lippchan-cloud.github.io/windpost/) | 500 种精灵、八岛试炼、三种结局，支持游客和账号存档 | [在线试玩](https://150.158.83.85/windpost/) |
 | [一竿山水](https://lippchan-cloud.github.io/fishing/) | 台钓与路亚，18 处钓场，256 种鱼 | [在线试玩](https://lippchan-cloud.github.io/fishing/) · [备用入口](https://150.158.83.85/fishing/) |
 | [赤线追击](https://lippchan-cloud.github.io/redline/) | 3D 漂移竞速，支持改键和手机触控 | [在线试玩](https://lippchan-cloud.github.io/redline/) · [备用入口](https://150.158.83.85/redline/) |
@@ -23,6 +24,12 @@
 | [裂空对决](https://github.com/lippchan-cloud/breakrush) | 单人或双人街机格斗 | [在线试玩](https://lippchan-cloud.github.io/breakrush/) · [下载](https://github.com/lippchan-cloud/breakrush/releases/latest) |
 | [星陨战线](https://github.com/lippchan-cloud/starfall) | 纵版弹幕射击，首章 20 关免登录 | [在线试玩](https://150.158.83.85/starfall/) · [本地运行包](https://github.com/lippchan-cloud/starfall/releases/latest) |
 | [三国 · 烽火行](https://github.com/lippchan-cloud/sanguo-wind) | 60 关像素动作 RPG | [在线试玩](https://150.158.83.85/sanguo-wind/) · [下载](https://github.com/lippchan-cloud/sanguo-wind/releases/latest) |
+
+### 一剑千山
+
+用 WASD、方向键或拖动屏幕移动。技能自动释放，靠近掉落物即可拾取。击败高手后拾取宝箱，领悟本局的第一重神功。Q 冲刺、空格跳跃、E 释放法阵、R 吸血，需先获得对应神功。点暂停可提前收剑结算。
+
+两个入口共用《一剑千山》的账号和双榜，登录状态在各自的标签页内保留。游客可直接玩，成绩保存在本机，开局前登录才可上榜。详见[武学、计分与维护说明](docs/qianshan/README.md)。
 
 ### 风灯群岛
 

@@ -1,0 +1,24 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一剑千山 · 接口说明</title>
+<style>
+body{margin:3em auto;padding:0 1.2em;max-width:760px;font:16px/1.65 system-ui;color:#24302e;background:#fff8e7}
+h2,a{color:#9f301e}h2{font-size:18px}section{border-top:1px solid #b8a58a}
+pre{overflow:auto;background:#ece2cf;padding:15px}summary{cursor:pointer}
+</style>
+<h1>一剑千山 · 接口说明</h1>
+<p><a href="../../qianshan/">返回游戏</a>　<a href="./openapi.json">OpenAPI JSON</a></p>
+<p>所有请求都使用 POST 和 JSON。公共字段为 UUID v4 格式的 requestId、毫秒时间戳 timestamp 及业务对象 request。时间偏差最多五分钟。鉴权以 Authorization 请求头传递 Bearer 会话。公共响应含 code、msg、data，成功码 200。错误时 data 为 null。</p>
+<p>请求参数错误 400，登录过期 401，来源错误 403，请求过大 413，频率过高 429。10001 至 10004 表示注册和登录校验失败，10101 表示版本过期，10110 至 10113 分别表示对局失效、时长错误、核验繁忙和回放失败。</p>
+<main></main>
+<script type="module">
+const api=await(await fetch('./openapi.json')).json()
+for(const [path,{post}] of Object.entries(api.paths)){
+ const section=document.createElement('section')
+ section.innerHTML='<h2></h2><p></p><details><summary>查看请求和响应结构</summary><pre></pre></details>'
+ section.querySelector('h2').textContent=post.summary+' · '+path
+ section.querySelector('p').textContent=post.description
+ section.querySelector('pre').textContent=JSON.stringify(post,null,2)
+ document.querySelector('main').append(section)
+}
+</script></html>
